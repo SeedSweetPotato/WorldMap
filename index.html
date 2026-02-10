@@ -623,6 +623,199 @@
             background: var(--text-secondary)
         }
 
+        /* Help Modal */
+        .help-modal {
+            width: 600px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden
+        }
+
+        .help-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px 14px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .help-header h3 {
+            margin: 0;
+            font-size: 17px
+        }
+
+        .help-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1
+        }
+
+        .help-close:hover {
+            color: var(--text-primary)
+        }
+
+        .help-tabs {
+            display: flex;
+            gap: 2px;
+            padding: 10px 20px 0;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            flex-shrink: 0
+        }
+
+        .help-tab {
+            padding: 8px 14px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-family: inherit;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all .2s
+        }
+
+        .help-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            border-radius: 6px 6px 0 0
+        }
+
+        .help-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent)
+        }
+
+        .help-body {
+            overflow-y: auto;
+            padding: 20px 24px;
+            flex: 1
+        }
+
+        .help-content {
+            display: none
+        }
+
+        .help-content.active {
+            display: block
+        }
+
+        .help-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 18px 0 10px;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .help-content h4:first-child {
+            margin-top: 0
+        }
+
+        .help-content p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 8px
+        }
+
+        .help-content strong {
+            color: var(--text-primary)
+        }
+
+        .help-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px
+        }
+
+        .help-table tr {
+            border-bottom: 1px solid rgba(71, 85, 105, .4)
+        }
+
+        .help-table td {
+            padding: 8px 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            vertical-align: top;
+            line-height: 1.5
+        }
+
+        .help-key {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            white-space: nowrap;
+            width: 130px;
+            background: var(--bg-surface);
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px !important
+        }
+
+        .help-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            opacity: .7
+        }
+
+        .help-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 1px
+        }
+
+        .help-tip {
+            background: rgba(59, 130, 246, .1);
+            border-left: 3px solid var(--accent);
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            margin: 12px 0;
+            font-size: 12px !important
+        }
+
+        .help-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 12px
+        }
+
+        .help-list li {
+            padding: 6px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(71, 85, 105, .3)
+        }
+
+        .help-list li:last-child {
+            border-bottom: none
+        }
+
         .hidden {
             display: none
         }
@@ -647,6 +840,7 @@
         <button class="tool-btn" id="btn-load" title="불러오기">📥 불러오기</button>
         <button class="tool-btn" id="btn-export-json" title="JSON 내보내기">📋 JSON</button>
         <button class="tool-btn" id="btn-png" title="PNG 내보내기">📸 PNG</button>
+        <button class="tool-btn" id="btn-help" title="도움말">❓ 도움말</button>
         <input type="file" id="file-import" class="hidden" accept=".json">
     </div>
 
@@ -717,6 +911,136 @@
             <div class="modal-btns">
                 <button class="btn-cancel" id="marker-modal-cancel">취소</button>
                 <button class="btn-primary" id="marker-modal-confirm">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HELP MODAL -->
+    <div class="modal-overlay hidden" id="help-modal">
+        <div class="modal help-modal">
+            <div class="help-header">
+                <h3>📖 사용 가이드</h3>
+                <button class="help-close" id="help-close">&times;</button>
+            </div>
+            <div class="help-tabs">
+                <button class="help-tab active" data-tab="basic">🗺️ 기본</button>
+                <button class="help-tab" data-tab="select">✋ 선택</button>
+                <button class="help-tab" data-tab="paint">🎨 색칠</button>
+                <button class="help-tab" data-tab="group">📁 그룹</button>
+                <button class="help-tab" data-tab="marker">📌 마커</button>
+                <button class="help-tab" data-tab="save">💾 저장</button>
+            </div>
+            <div class="help-body">
+                <!-- 기본 -->
+                <div class="help-content active" id="help-basic">
+                    <h4>지도 조작</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">마우스 휠</td><td>줌인 / 줌아웃</td></tr>
+                        <tr><td class="help-key">드래그</td><td>지도 이동 (패닝)</td></tr>
+                        <tr><td class="help-key">국가 위 마우스</td><td>국가명 툴팁 표시</td></tr>
+                    </table>
+                    <h4>모드 전환</h4>
+                    <p>상단 툴바의 <strong>✋ 선택</strong>, <strong>🎨 색칠</strong>, <strong>📌 마커</strong> 버튼으로 모드를 전환합니다. 현재 모드는 하단 상태바에서 확인할 수 있습니다.</p>
+                    <h4>검색</h4>
+                    <p>상단 검색창에 국가 이름을 <strong>한국어 또는 영어</strong>로 입력하면 실시간 자동완성이 표시됩니다. 결과를 클릭하면 해당 국가로 이동하며 선택됩니다.</p>
+                </div>
+                <!-- 선택 -->
+                <div class="help-content" id="help-select">
+                    <h4>국가 선택 방법</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">클릭</td><td>해당 국가만 선택 (기존 선택 해제)</td></tr>
+                        <tr><td class="help-key">Ctrl + 클릭</td><td>기존 선택 유지하면서 추가/해제 토글</td></tr>
+                        <tr><td class="help-key">Shift + 클릭</td><td>기존 선택 유지하면서 추가</td></tr>
+                        <tr><td class="help-key">빈 영역 클릭</td><td>모든 선택 해제</td></tr>
+                    </table>
+                    <p class="help-tip">💡 Mac에서는 Ctrl 대신 <strong>Cmd(⌘) + 클릭</strong>을 사용하세요.</p>
+                    <h4>선택된 국가 관리</h4>
+                    <p>사이드바 상단의 <strong>"선택된 국가"</strong> 패널에서 현재 선택된 국가 목록을 확인할 수 있습니다. 각 태그의 <strong>×</strong> 버튼으로 개별 해제가 가능합니다.</p>
+                </div>
+                <!-- 색칠 -->
+                <div class="help-content" id="help-paint">
+                    <h4>색칠 방법</h4>
+                    <div class="help-step">
+                        <span class="step-num">1</span>
+                        <span>사이드바 <strong>"🎨 색상"</strong> 패널에서 원하는 색상을 선택하거나, 커스텀 컬러피커로 직접 지정합니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">2</span>
+                        <span>국가를 선택하면 선택한 색상이 <strong>자동으로 적용</strong>됩니다.</span>
+                    </div>
+                    <h4>색칠 모드에서</h4>
+                    <p>상단에서 <strong>🎨 색칠</strong> 모드로 전환하면, 국가를 클릭할 때마다 즉시 현재 색상이 칠해집니다. 여러 국가를 빠르게 칠할 때 유용합니다.</p>
+                    <h4>버튼 기능</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">선택에 적용</td><td>현재 선택된 모든 국가에 색상 일괄 적용</td></tr>
+                        <tr><td class="help-key">초기화</td><td>선택된 국가들의 색상을 기본(회색)으로 되돌림</td></tr>
+                    </table>
+                </div>
+                <!-- 그룹 -->
+                <div class="help-content" id="help-group">
+                    <h4>그룹 만들기</h4>
+                    <div class="help-step">
+                        <span class="step-num">1</span>
+                        <span>그룹에 넣을 국가들을 먼저 <strong>선택</strong>합니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">2</span>
+                        <span>사이드바 <strong>"📁 그룹"</strong> 패널에서 <strong>+ 새 그룹</strong> 버튼을 클릭합니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">3</span>
+                        <span>그룹 이름과 색상을 지정하고 <strong>만들기</strong>를 누릅니다.</span>
+                    </div>
+                    <h4>그룹 관리</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">그룹 클릭</td><td>해당 그룹의 모든 국가를 선택</td></tr>
+                        <tr><td class="help-key">✏️ 버튼</td><td>그룹 이름/색상 편집</td></tr>
+                        <tr><td class="help-key">🗑️ 버튼</td><td>그룹 삭제 (색상도 초기화됨)</td></tr>
+                    </table>
+                    <p class="help-tip">💡 그룹 색상을 변경하면 소속 국가들의 색상도 함께 변경됩니다.</p>
+                </div>
+                <!-- 마커 -->
+                <div class="help-content" id="help-marker">
+                    <h4>마커 배치</h4>
+                    <div class="help-step">
+                        <span class="step-num">1</span>
+                        <span>상단에서 <strong>📌 마커</strong> 모드로 전환합니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">2</span>
+                        <span>지도 위 원하는 위치를 <strong>클릭</strong>하면 마커가 생성됩니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">3</span>
+                        <span>자동으로 열리는 편집 창에서 <strong>라벨</strong>과 <strong>커스텀 이미지</strong>를 설정합니다.</span>
+                    </div>
+                    <h4>마커 조작</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">드래그</td><td>마커 위치 이동</td></tr>
+                        <tr><td class="help-key">더블 클릭</td><td>라벨/이미지 편집</td></tr>
+                        <tr><td class="help-key">우클릭</td><td>마커 삭제</td></tr>
+                    </table>
+                    <p class="help-tip">💡 마커 이미지는 64×64px로 자동 리사이즈됩니다. PNG, JPG, SVG 등 대부분의 이미지 형식을 지원합니다.</p>
+                </div>
+                <!-- 저장 -->
+                <div class="help-content" id="help-save">
+                    <h4>저장 방식</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">💾 저장</td><td>브라우저 로컬 저장소에 저장<br><span class="help-sub">같은 브라우저에서 재접속 시 자동 복원됩니다</span></td></tr>
+                        <tr><td class="help-key">📋 JSON</td><td>현재 상태를 JSON 파일로 다운로드<br><span class="help-sub">다른 기기로 이동하거나 백업용으로 사용합니다</span></td></tr>
+                        <tr><td class="help-key">📥 불러오기</td><td>JSON 파일을 업로드하여 상태 복원<br><span class="help-sub">내보낸 JSON 파일을 불러옵니다</span></td></tr>
+                        <tr><td class="help-key">📸 PNG</td><td>전체 세계지도를 16:9 (3840×2160) PNG로 내보내기<br><span class="help-sub">UI 제외, 지도+색상+마커만 포함됩니다</span></td></tr>
+                    </table>
+                    <h4>저장되는 데이터</h4>
+                    <ul class="help-list">
+                        <li>🎨 각 국가에 칠한 색상</li>
+                        <li>📁 만들어둔 그룹 (이름, 소속 국가, 색상)</li>
+                        <li>📌 배치한 마커 (좌표, 라벨, 이미지)</li>
+                    </ul>
+                    <h4>자동 저장</h4>
+                    <p>색상 변경, 그룹 생성, 마커 추가 등 편집 작업 시 <strong>자동으로 로컬에 저장</strong>됩니다. 별도로 저장 버튼을 누르지 않아도 됩니다.</p>
+                    <p class="help-tip">⚠️ 브라우저 캐시를 지우면 로컬 데이터가 삭제됩니다. 중요한 작업은 <strong>📋 JSON</strong>으로 백업하세요.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -986,6 +1310,30 @@
             };
             document.getElementById("btn-export-json").onclick = exportJson;
             document.getElementById("btn-png").onclick = exportPng;
+            // Help modal
+            document.getElementById("btn-help").onclick = () => {
+                document.getElementById("help-modal").classList.remove("hidden");
+            };
+            document.getElementById("help-close").onclick = () => {
+                document.getElementById("help-modal").classList.add("hidden");
+            };
+            document.getElementById("help-modal").onclick = (e) => {
+                if (e.target === e.currentTarget) document.getElementById("help-modal").classList.add("hidden");
+            };
+            document.querySelectorAll(".help-tab").forEach(tab => {
+                tab.onclick = () => {
+                    document.querySelectorAll(".help-tab").forEach(t => t.classList.remove("active"));
+                    document.querySelectorAll(".help-content").forEach(c => c.classList.remove("active"));
+                    tab.classList.add("active");
+                    document.getElementById("help-" + tab.dataset.tab).classList.add("active");
+                };
+            });
+            // ESC to close help
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    document.getElementById("help-modal").classList.add("hidden");
+                }
+            });
         }
 
         const searchInput = document.getElementById("search-input");
