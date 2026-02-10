@@ -623,6 +623,447 @@
             background: var(--text-secondary)
         }
 
+        /* PNG Export Modal */
+        .png-modal {
+            width: 480px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden
+        }
+
+        .png-bg-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .png-bg-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 10px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .2s;
+            text-align: center
+        }
+
+        .png-bg-option:hover {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, .05)
+        }
+
+        .png-bg-option.active {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, .12)
+        }
+
+        .png-bg-option span {
+            font-size: 13px;
+            font-weight: 500
+        }
+
+        .png-bg-option small {
+            font-size: 11px;
+            color: var(--text-secondary)
+        }
+
+        .png-bg-preview {
+            width: 48px;
+            height: 28px;
+            border-radius: 6px
+        }
+
+        .png-bg-checker {
+            background-image:
+                linear-gradient(45deg, #ccc 25%, transparent 25%),
+                linear-gradient(-45deg, #ccc 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #ccc 75%),
+                linear-gradient(-45deg, transparent 75%, #ccc 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0px
+        }
+
+        .png-res-options {
+            display: flex;
+            gap: 6px
+        }
+
+        .png-res-option {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+            transition: all .2s;
+            color: var(--text-secondary)
+        }
+
+        .png-res-option:hover {
+            border-color: var(--accent)
+        }
+
+        .png-res-option.active {
+            border-color: var(--accent);
+            background: rgba(59, 130, 246, .12);
+            color: var(--text-primary)
+        }
+
+        .png-res-option input[type="radio"] {
+            display: none
+        }
+
+        .png-preview-wrap {
+            margin-top: 4px
+        }
+
+        .png-preview-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            line-height: 0
+        }
+
+        .png-preview-box canvas {
+            width: 100%;
+            height: auto
+        }
+
+        /* Group Modal Extended */
+        .group-modal {
+            width: 520px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden
+        }
+
+        .gm-country-search-wrap {
+            position: relative
+        }
+
+        .gm-country-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 210;
+            display: none;
+            margin-top: 4px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .4)
+        }
+
+        .gm-country-results.visible {
+            display: block
+        }
+
+        .gm-country-results .gm-cr-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background .15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .gm-country-results .gm-cr-item:hover {
+            background: var(--accent);
+            color: #fff
+        }
+
+        .gm-country-results .gm-cr-item:hover .gm-cr-en {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .gm-cr-en {
+            color: var(--text-secondary);
+            font-size: 12px
+        }
+
+        .gm-add-selected-wrap {
+            margin-top: 8px
+        }
+
+        .gm-add-sel-btn {
+            width: 100%;
+            justify-content: center;
+            font-size: 12px !important;
+            padding: 8px !important
+        }
+
+        .gm-count-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 10px;
+            padding: 1px 7px;
+            border-radius: 10px;
+            margin-left: 6px;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .gm-country-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: rgba(0,0,0,.15)
+        }
+
+        .gm-country-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 12px;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(71, 85, 105, .3);
+            transition: background .1s
+        }
+
+        .gm-country-item:last-child {
+            border-bottom: none
+        }
+
+        .gm-country-item:hover {
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .gm-country-item .gm-ci-name {
+            flex: 1
+        }
+
+        .gm-country-item .gm-ci-en {
+            color: var(--text-secondary);
+            font-size: 11px;
+            margin-left: 8px
+        }
+
+        .gm-country-item .gm-ci-remove {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 4px;
+            line-height: 1;
+            opacity: .5;
+            transition: all .15s
+        }
+
+        .gm-country-item .gm-ci-remove:hover {
+            opacity: 1;
+            color: #EF4444
+        }
+
+        /* City Marker Modal */
+        .city-modal {
+            width: 520px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden
+        }
+
+        .city-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px 14px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .city-modal-header h3 { margin: 0; font-size: 17px }
+
+        .city-modal-body {
+            padding: 20px 24px;
+            overflow-y: auto;
+            flex: 1
+        }
+
+        .city-field {
+            margin-bottom: 16px
+        }
+
+        .city-field label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .city-field select,
+        .city-field input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border .2s
+        }
+
+        .city-field select:focus,
+        .city-field input[type="text"]:focus {
+            border-color: var(--accent)
+        }
+
+        .city-field select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394A3B8'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px
+        }
+
+        .city-field select option {
+            background: var(--bg-surface);
+            color: var(--text-primary)
+        }
+
+        .city-search-wrap {
+            position: relative
+        }
+
+        .city-search-wrap .city-spinner {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            display: none
+        }
+
+        .city-search-wrap .city-spinner.active {
+            display: block;
+            animation: spin 1s linear infinite
+        }
+
+        @keyframes spin { to { transform: translateY(-50%) rotate(360deg) } }
+
+        .city-results {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-top: 8px;
+            display: none
+        }
+
+        .city-results.has-results {
+            display: block
+        }
+
+        .city-result-item {
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background .15s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(71, 85, 105, .3)
+        }
+
+        .city-result-item:last-child {
+            border-bottom: none
+        }
+
+        .city-result-item:hover {
+            background: var(--accent);
+            color: #fff
+        }
+
+        .city-result-item:hover .city-meta {
+            color: rgba(255, 255, 255, .7)
+        }
+
+        .city-result-name {
+            font-weight: 500
+        }
+
+        .city-meta {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: right
+        }
+
+        .city-selected-info {
+            background: rgba(59, 130, 246, .1);
+            border: 1px solid rgba(59, 130, 246, .3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: none;
+            font-size: 13px;
+            line-height: 1.6
+        }
+
+        .city-selected-info.visible {
+            display: block
+        }
+
+        .city-selected-info .city-sel-name {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 15px
+        }
+
+        .city-selected-info .city-sel-coord {
+            color: var(--text-secondary);
+            font-size: 11px;
+            font-family: 'JetBrains Mono', monospace
+        }
+
+        .city-no-result {
+            padding: 16px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px
+        }
+
+        .city-modal-footer {
+            padding: 14px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .city-modal-footer .city-manual-link {
+            font-size: 12px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            text-decoration: underline
+        }
+
+        .city-modal-footer .city-manual-link:hover {
+            color: var(--accent)
+        }
+
+        .city-modal-footer .city-btns {
+            display: flex;
+            gap: 8px
+        }
+
         /* Help Modal */
         .help-modal {
             width: 600px;
@@ -867,8 +1308,8 @@
                 </div>
             </div>
             <div class="sb-section" id="sec-markers">
-                <div class="sb-title">📌 마커</div>
-                <div id="marker-list"><span class="empty-msg">마커 모드에서 지도를 클릭하세요</span></div>
+                <div class="sb-title">📌 마커 <button id="btn-city-marker">🏙️ 도시 마커 추가</button></div>
+                <div id="marker-list"><span class="empty-msg">도시 마커를 추가하거나, 마커 모드에서 지도를 직접 클릭하세요</span></div>
             </div>
         </div>
 
@@ -880,17 +1321,38 @@
     </div>
 
     <div class="modal-overlay hidden" id="group-modal">
-        <div class="modal">
-            <h3 id="modal-title">새 그룹 만들기</h3>
-            <div class="modal-field">
-                <label>그룹 이름</label>
-                <input type="text" id="modal-group-name" placeholder="예: 동남아시아">
+        <div class="modal group-modal">
+            <div class="city-modal-header">
+                <h3 id="modal-title">새 그룹 만들기</h3>
+                <button class="help-close" id="modal-close-x">&times;</button>
             </div>
-            <div class="modal-field">
-                <label>그룹 색상</label>
-                <input type="color" id="modal-group-color" value="#FF6B6B">
+            <div class="city-modal-body">
+                <div class="city-field">
+                    <label>그룹 이름</label>
+                    <input type="text" id="modal-group-name" placeholder="예: 동남아시아">
+                </div>
+                <div class="city-field">
+                    <label>그룹 색상</label>
+                    <input type="color" id="modal-group-color" value="#FF6B6B">
+                </div>
+                <div class="city-field">
+                    <label>국가 추가</label>
+                    <div class="gm-country-search-wrap">
+                        <input type="text" id="gm-country-search" placeholder="국가 검색 (한/영)..." autocomplete="off">
+                        <div class="gm-country-results" id="gm-country-results"></div>
+                    </div>
+                    <div class="gm-add-selected-wrap">
+                        <button class="tool-btn gm-add-sel-btn" id="gm-add-selected" title="현재 지도에서 선택된 국가를 그룹에 추가">➕ 지도에서 선택된 국가 추가</button>
+                    </div>
+                </div>
+                <div class="city-field">
+                    <label>소속 국가 <span id="gm-country-count" class="gm-count-badge">0</span></label>
+                    <div class="gm-country-list" id="gm-country-list">
+                        <span class="empty-msg">국가를 검색하거나 지도에서 선택하여 추가하세요</span>
+                    </div>
+                </div>
             </div>
-            <div class="modal-btns">
+            <div class="modal-btns" style="padding:14px 24px;border-top:1px solid var(--border);margin:0">
                 <button class="btn-cancel" id="modal-cancel">취소</button>
                 <button class="btn-primary" id="modal-confirm">만들기</button>
             </div>
@@ -911,6 +1373,119 @@
             <div class="modal-btns">
                 <button class="btn-cancel" id="marker-modal-cancel">취소</button>
                 <button class="btn-primary" id="marker-modal-confirm">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PNG EXPORT MODAL -->
+    <div class="modal-overlay hidden" id="png-modal">
+        <div class="modal png-modal">
+            <div class="city-modal-header">
+                <h3>📸 PNG 내보내기</h3>
+                <button class="help-close" id="png-modal-close">&times;</button>
+            </div>
+            <div class="city-modal-body">
+                <div class="city-field">
+                    <label>배경 설정</label>
+                    <div class="png-bg-options">
+                        <label class="png-bg-option active" data-bg="ocean">
+                            <div class="png-bg-preview" style="background:#0C1222"></div>
+                            <span>🌊 바다 배경</span>
+                            <small>기본 어두운 바다색 배경</small>
+                        </label>
+                        <label class="png-bg-option" data-bg="transparent">
+                            <div class="png-bg-preview png-bg-checker"></div>
+                            <span>🔲 투명 배경</span>
+                            <small>알파 처리 (누끼)</small>
+                        </label>
+                        <label class="png-bg-option" data-bg="white">
+                            <div class="png-bg-preview" style="background:#FFFFFF;border:1px solid var(--border)"></div>
+                            <span>⬜ 흰색 배경</span>
+                            <small>인쇄/문서용</small>
+                        </label>
+                        <label class="png-bg-option" data-bg="custom">
+                            <div class="png-bg-preview" id="png-custom-preview" style="background:#1a1a2e"></div>
+                            <span>🎨 커스텀 배경</span>
+                            <small>직접 색상 선택</small>
+                        </label>
+                    </div>
+                </div>
+                <div class="city-field hidden" id="png-custom-color-field">
+                    <label>배경 색상</label>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input type="color" id="png-custom-bg-color" value="#1a1a2e" style="width:48px;height:36px;border:none;border-radius:4px;cursor:pointer;background:none">
+                        <input type="text" id="png-custom-bg-hex" value="#1a1a2e" maxlength="7" style="flex:1;padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);color:var(--text-primary);font-family:'JetBrains Mono',monospace;font-size:13px">
+                    </div>
+                </div>
+                <div class="city-field">
+                    <label>해상도</label>
+                    <div class="png-res-options">
+                        <label class="png-res-option" data-res="1920">
+                            <input type="radio" name="png-res" value="1920"> 1920×1080 (FHD)
+                        </label>
+                        <label class="png-res-option active" data-res="3840">
+                            <input type="radio" name="png-res" value="3840" checked> 3840×2160 (4K)
+                        </label>
+                        <label class="png-res-option" data-res="7680">
+                            <input type="radio" name="png-res" value="7680"> 7680×4320 (8K)
+                        </label>
+                    </div>
+                </div>
+                <div class="png-preview-wrap">
+                    <label style="font-size:12px;color:var(--text-secondary);font-family:'JetBrains Mono',monospace;margin-bottom:6px;display:block">미리보기</label>
+                    <div class="png-preview-box" id="png-preview-box">
+                        <canvas id="png-preview-canvas" width="320" height="180"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-btns" style="padding:14px 24px;border-top:1px solid var(--border);margin:0">
+                <button class="btn-cancel" id="png-modal-cancel">취소</button>
+                <button class="btn-primary" id="png-modal-export">📸 내보내기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CITY MARKER MODAL -->
+    <div class="modal-overlay hidden" id="city-modal">
+        <div class="modal city-modal">
+            <div class="city-modal-header">
+                <h3>🏙️ 도시 마커 추가</h3>
+                <button class="help-close" id="city-modal-close">&times;</button>
+            </div>
+            <div class="city-modal-body">
+                <div class="city-field">
+                    <label>1. 국가 선택</label>
+                    <select id="city-country-select">
+                        <option value="">-- 국가를 선택하세요 --</option>
+                    </select>
+                </div>
+                <div class="city-field">
+                    <label>2. 도시 검색</label>
+                    <div class="city-search-wrap">
+                        <input type="text" id="city-search-input" placeholder="도시 이름을 입력하세요 (한/영)..." disabled autocomplete="off">
+                        <span class="city-spinner" id="city-spinner">⏳</span>
+                    </div>
+                    <div class="city-results" id="city-results"></div>
+                </div>
+                <div class="city-selected-info" id="city-selected-info">
+                    <div class="city-sel-name" id="city-sel-name"></div>
+                    <div class="city-sel-coord" id="city-sel-coord"></div>
+                </div>
+                <div class="city-field">
+                    <label>3. 라벨 (선택)</label>
+                    <input type="text" id="city-marker-label" placeholder="마커에 표시할 이름..." disabled>
+                </div>
+                <div class="city-field">
+                    <label>4. 아이콘 이미지 (선택)</label>
+                    <input type="file" id="city-marker-image" accept="image/*" disabled>
+                </div>
+            </div>
+            <div class="city-modal-footer">
+                <span class="city-manual-link" id="city-manual-place">📍 지도에서 직접 배치하기</span>
+                <div class="city-btns">
+                    <button class="btn-cancel" id="city-modal-cancel">취소</button>
+                    <button class="btn-primary" id="city-modal-confirm" disabled>마커 생성</button>
+                </div>
             </div>
         </div>
     </div>
@@ -981,27 +1556,54 @@
                     <h4>그룹 만들기</h4>
                     <div class="help-step">
                         <span class="step-num">1</span>
-                        <span>그룹에 넣을 국가들을 먼저 <strong>선택</strong>합니다.</span>
-                    </div>
-                    <div class="help-step">
-                        <span class="step-num">2</span>
                         <span>사이드바 <strong>"📁 그룹"</strong> 패널에서 <strong>+ 새 그룹</strong> 버튼을 클릭합니다.</span>
                     </div>
                     <div class="help-step">
-                        <span class="step-num">3</span>
-                        <span>그룹 이름과 색상을 지정하고 <strong>만들기</strong>를 누릅니다.</span>
+                        <span class="step-num">2</span>
+                        <span>그룹 이름과 색상을 지정합니다.</span>
                     </div>
+                    <div class="help-step">
+                        <span class="step-num">3</span>
+                        <span>국가를 추가합니다. 빈 그룹도 생성 가능합니다.</span>
+                    </div>
+                    <h4>국가 추가 방법 (모달 내)</h4>
+                    <table class="help-table">
+                        <tr><td class="help-key">국가 검색</td><td>한국어/영어로 국가명을 검색하여 개별 추가</td></tr>
+                        <tr><td class="help-key">지도에서 추가</td><td>지도에서 미리 국가를 선택한 후 <strong>"➕ 지도에서 선택된 국가 추가"</strong> 클릭</td></tr>
+                        <tr><td class="help-key">× 버튼</td><td>소속 국가 목록에서 개별 제거</td></tr>
+                    </table>
+                    <h4>빠른 추가</h4>
+                    <p>그룹 카드의 <strong>➕ 버튼</strong>을 클릭하면 현재 지도에서 선택된 국가들을 바로 그룹에 추가할 수 있습니다. 모달을 열지 않아도 됩니다.</p>
                     <h4>그룹 관리</h4>
                     <table class="help-table">
-                        <tr><td class="help-key">그룹 클릭</td><td>해당 그룹의 모든 국가를 선택</td></tr>
-                        <tr><td class="help-key">✏️ 버튼</td><td>그룹 이름/색상 편집</td></tr>
+                        <tr><td class="help-key">그룹 클릭</td><td>해당 그룹의 모든 국가를 지도에서 선택</td></tr>
+                        <tr><td class="help-key">➕ 버튼</td><td>선택된 국가를 그룹에 빠르게 추가</td></tr>
+                        <tr><td class="help-key">✏️ 버튼</td><td>그룹 편집 (이름/색상/국가 추가·제거)</td></tr>
                         <tr><td class="help-key">🗑️ 버튼</td><td>그룹 삭제 (색상도 초기화됨)</td></tr>
                     </table>
                     <p class="help-tip">💡 그룹 색상을 변경하면 소속 국가들의 색상도 함께 변경됩니다.</p>
                 </div>
                 <!-- 마커 -->
                 <div class="help-content" id="help-marker">
-                    <h4>마커 배치</h4>
+                    <h4>🏙️ 도시 마커 (추천)</h4>
+                    <div class="help-step">
+                        <span class="step-num">1</span>
+                        <span>사이드바 마커 패널에서 <strong>🏙️ 도시 마커 추가</strong> 버튼을 클릭합니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">2</span>
+                        <span><strong>국가</strong>를 선택합니다. 지도에서 국가가 이미 선택되어 있으면 자동 설정됩니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">3</span>
+                        <span>도시 이름을 <strong>한국어 또는 영어</strong>로 검색합니다. 인구수와 행정구역 정보가 함께 표시됩니다.</span>
+                    </div>
+                    <div class="help-step">
+                        <span class="step-num">4</span>
+                        <span>검색 결과에서 도시를 선택하면 좌표가 자동 설정되고, <strong>마커 생성</strong> 버튼이 활성화됩니다.</span>
+                    </div>
+                    <p class="help-tip">💡 도시 데이터는 Open-Meteo Geocoding API에서 실시간으로 가져옵니다. 인터넷 연결이 필요합니다.</p>
+                    <h4>📍 수동 마커 배치</h4>
                     <div class="help-step">
                         <span class="step-num">1</span>
                         <span>상단에서 <strong>📌 마커</strong> 모드로 전환합니다.</span>
@@ -1009,10 +1611,6 @@
                     <div class="help-step">
                         <span class="step-num">2</span>
                         <span>지도 위 원하는 위치를 <strong>클릭</strong>하면 마커가 생성됩니다.</span>
-                    </div>
-                    <div class="help-step">
-                        <span class="step-num">3</span>
-                        <span>자동으로 열리는 편집 창에서 <strong>라벨</strong>과 <strong>커스텀 이미지</strong>를 설정합니다.</span>
                     </div>
                     <h4>마커 조작</h4>
                     <table class="help-table">
@@ -1029,7 +1627,7 @@
                         <tr><td class="help-key">💾 저장</td><td>브라우저 로컬 저장소에 저장<br><span class="help-sub">같은 브라우저에서 재접속 시 자동 복원됩니다</span></td></tr>
                         <tr><td class="help-key">📋 JSON</td><td>현재 상태를 JSON 파일로 다운로드<br><span class="help-sub">다른 기기로 이동하거나 백업용으로 사용합니다</span></td></tr>
                         <tr><td class="help-key">📥 불러오기</td><td>JSON 파일을 업로드하여 상태 복원<br><span class="help-sub">내보낸 JSON 파일을 불러옵니다</span></td></tr>
-                        <tr><td class="help-key">📸 PNG</td><td>전체 세계지도를 16:9 (3840×2160) PNG로 내보내기<br><span class="help-sub">UI 제외, 지도+색상+마커만 포함됩니다</span></td></tr>
+                        <tr><td class="help-key">📸 PNG</td><td>전체 세계지도를 PNG로 내보내기<br><span class="help-sub">배경 옵션: 바다색 / 투명(누끼) / 흰색 / 커스텀<br>해상도: FHD / 4K / 8K 선택 가능</span></td></tr>
                     </table>
                     <h4>저장되는 데이터</h4>
                     <ul class="help-list">
@@ -1115,6 +1713,31 @@
             "#BB8FCE", "#85C1E9", "#F0B27A", "#AED6F1", "#D5DBDB", "#F5B041", "#58D68D", "#EC7063"
         ];
 
+        // ISO 3166-1 numeric → alpha-2 mapping (for API filtering)
+        const ISO_A2 = {
+            "004":"AF","008":"AL","012":"DZ","024":"AO","032":"AR","036":"AU","040":"AT","031":"AZ",
+            "050":"BD","056":"BE","204":"BJ","064":"BT","068":"BO","070":"BA","072":"BW","076":"BR",
+            "096":"BN","100":"BG","854":"BF","108":"BI","116":"KH","120":"CM","124":"CA","140":"CF",
+            "148":"TD","152":"CL","156":"CN","170":"CO","178":"CG","180":"CD","188":"CR","384":"CI",
+            "191":"HR","192":"CU","196":"CY","203":"CZ","208":"DK","262":"DJ","214":"DO","218":"EC",
+            "818":"EG","222":"SV","226":"GQ","232":"ER","233":"EE","231":"ET","238":"FK","242":"FJ",
+            "246":"FI","250":"FR","266":"GA","270":"GM","268":"GE","276":"DE","288":"GH","300":"GR",
+            "304":"GL","320":"GT","324":"GN","328":"GY","332":"HT","340":"HN","348":"HU","352":"IS",
+            "356":"IN","360":"ID","364":"IR","368":"IQ","372":"IE","376":"IL","380":"IT","388":"JM",
+            "392":"JP","400":"JO","398":"KZ","404":"KE","408":"KP","410":"KR","414":"KW","417":"KG",
+            "418":"LA","428":"LV","422":"LB","426":"LS","430":"LR","434":"LY","440":"LT","442":"LU",
+            "807":"MK","450":"MG","454":"MW","458":"MY","466":"ML","478":"MR","484":"MX","496":"MN",
+            "499":"ME","504":"MA","508":"MZ","104":"MM","516":"NA","524":"NP","528":"NL","554":"NZ",
+            "558":"NI","562":"NE","566":"NG","578":"NO","512":"OM","586":"PK","275":"PS","591":"PA",
+            "598":"PG","600":"PY","604":"PE","608":"PH","616":"PL","620":"PT","634":"QA","642":"RO",
+            "643":"RU","646":"RW","682":"SA","686":"SN","688":"RS","694":"SL","702":"SG","703":"SK",
+            "705":"SI","706":"SO","710":"ZA","728":"SS","724":"ES","144":"LK","729":"SD","740":"SR",
+            "748":"SZ","752":"SE","756":"CH","760":"SY","158":"TW","762":"TJ","834":"TZ","764":"TH",
+            "626":"TL","768":"TG","780":"TT","788":"TN","792":"TR","795":"TM","800":"UG","804":"UA",
+            "784":"AE","826":"GB","840":"US","858":"UY","860":"UZ","862":"VE","704":"VN","887":"YE",
+            "894":"ZM","716":"ZW"
+        };
+
         const STORAGE_KEY = "world-map-editor-data";
         let state = {
             mode: "select",
@@ -1135,6 +1758,8 @@
             initColorGrid();
             initToolbar();
             initSidebar();
+            initCityModal();
+            initPngModal();
             await initMap();
             loadFromLocal();
             renderAll();
@@ -1309,7 +1934,7 @@
                 e.target.value = "";
             };
             document.getElementById("btn-export-json").onclick = exportJson;
-            document.getElementById("btn-png").onclick = exportPng;
+            document.getElementById("btn-png").onclick = openPngModal;
             // Help modal
             document.getElementById("btn-help").onclick = () => {
                 document.getElementById("help-modal").classList.remove("hidden");
@@ -1332,6 +1957,9 @@
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
                     document.getElementById("help-modal").classList.add("hidden");
+                    document.getElementById("city-modal").classList.add("hidden");
+                    document.getElementById("png-modal").classList.add("hidden");
+                    closeGroupModal();
                 }
             });
         }
@@ -1384,15 +2012,23 @@
             document.getElementById("btn-create-group").onclick = () => openGroupModal();
             document.getElementById("modal-cancel").onclick = closeGroupModal;
             document.getElementById("modal-confirm").onclick = confirmGroupModal;
+            document.getElementById("modal-close-x").onclick = closeGroupModal;
             document.getElementById("marker-modal-cancel").onclick = closeMarkerModal;
             document.getElementById("marker-modal-confirm").onclick = confirmMarkerModal;
             document.getElementById("group-modal").onclick = (e) => { if (e.target === e.currentTarget) closeGroupModal(); };
             document.getElementById("marker-modal").onclick = (e) => { if (e.target === e.currentTarget) closeMarkerModal(); };
+            initGroupModalSearch();
         }
+
+        // ===== GROUP MODAL (with country management) =====
+        let modalGroupCountries = new Set(); // temp set for countries in the modal
 
         function openGroupModal(editId) {
             const modal = document.getElementById("group-modal");
             modal.classList.remove("hidden");
+            document.getElementById("gm-country-search").value = "";
+            document.getElementById("gm-country-results").classList.remove("visible");
+
             if (editId) {
                 const g = state.groups.find(g => g.id === editId);
                 document.getElementById("modal-title").textContent = "그룹 편집";
@@ -1400,31 +2036,45 @@
                 document.getElementById("modal-group-color").value = g.color;
                 document.getElementById("modal-confirm").textContent = "저장";
                 state.editingGroupId = editId;
+                modalGroupCountries = new Set(g.countries);
             } else {
                 document.getElementById("modal-title").textContent = "새 그룹 만들기";
                 document.getElementById("modal-group-name").value = "";
                 document.getElementById("modal-group-color").value = PRESET_COLORS[state.groups.length % PRESET_COLORS.length];
                 document.getElementById("modal-confirm").textContent = "만들기";
                 state.editingGroupId = null;
+                // Start with currently selected countries (can be empty)
+                modalGroupCountries = new Set(state.selectedCountries);
             }
+            renderModalCountryList();
             document.getElementById("modal-group-name").focus();
         }
 
         function closeGroupModal() {
             document.getElementById("group-modal").classList.add("hidden");
             state.editingGroupId = null;
+            modalGroupCountries.clear();
         }
 
         function confirmGroupModal() {
             const name = document.getElementById("modal-group-name").value.trim();
             const color = document.getElementById("modal-group-color").value;
-            if (!name) return;
+            if (!name) {
+                document.getElementById("modal-group-name").focus();
+                return;
+            }
             if (state.editingGroupId) {
                 const g = state.groups.find(g => g.id === state.editingGroupId);
-                g.name = name; g.color = color;
+                // Remove color from countries that were removed from the group
+                const removedCountries = g.countries.filter(id => !modalGroupCountries.has(id));
+                removedCountries.forEach(id => { delete state.countryColors[id]; });
+                // Update group
+                g.name = name;
+                g.color = color;
+                g.countries = [...modalGroupCountries];
                 g.countries.forEach(id => { state.countryColors[id] = color; });
             } else {
-                const countries = [...state.selectedCountries];
+                const countries = [...modalGroupCountries];
                 state.groups.push({
                     id: "group-" + Date.now(),
                     name, countries, color,
@@ -1433,6 +2083,108 @@
                 countries.forEach(id => { state.countryColors[id] = color; });
             }
             closeGroupModal(); renderAll(); scheduleSave();
+        }
+
+        function addCountryToModal(countryId) {
+            if (!modalGroupCountries.has(countryId)) {
+                modalGroupCountries.add(countryId);
+                renderModalCountryList();
+            }
+        }
+
+        function removeCountryFromModal(countryId) {
+            modalGroupCountries.delete(countryId);
+            renderModalCountryList();
+        }
+
+        function renderModalCountryList() {
+            const container = document.getElementById("gm-country-list");
+            const count = modalGroupCountries.size;
+            document.getElementById("gm-country-count").textContent = count;
+
+            if (!count) {
+                container.innerHTML = '<div style="padding:16px;text-align:center"><span class="empty-msg">국가를 검색하거나 지도에서 선택하여 추가하세요</span></div>';
+                return;
+            }
+
+            // Sort by Korean name
+            const sorted = [...modalGroupCountries].sort((a, b) => {
+                const na = CN[a] ? CN[a].ko : a;
+                const nb = CN[b] ? CN[b].ko : b;
+                return na.localeCompare(nb, 'ko');
+            });
+
+            container.innerHTML = sorted.map(id => {
+                const info = CN[id];
+                const ko = info ? info.ko : `ID:${id}`;
+                const en = info ? info.en : "";
+                return `<div class="gm-country-item">
+                    <span class="gm-ci-name">${ko}</span>
+                    <span class="gm-ci-en">${en}</span>
+                    <button class="gm-ci-remove" onclick="removeCountryFromModal('${id}')" title="제거">&times;</button>
+                </div>`;
+            }).join("");
+        }
+
+        function initGroupModalSearch() {
+            const input = document.getElementById("gm-country-search");
+            const resultsEl = document.getElementById("gm-country-results");
+
+            input.oninput = () => {
+                const q = input.value.trim().toLowerCase();
+                if (!q) { resultsEl.classList.remove("visible"); return; }
+
+                const matches = Object.entries(CN).filter(([id, v]) =>
+                    !modalGroupCountries.has(id) &&
+                    (v.en.toLowerCase().includes(q) || v.ko.includes(q))
+                ).slice(0, 8);
+
+                if (!matches.length) {
+                    resultsEl.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:var(--text-secondary)">검색 결과 없음</div>';
+                    resultsEl.classList.add("visible");
+                    return;
+                }
+
+                resultsEl.innerHTML = matches.map(([id, v]) =>
+                    `<div class="gm-cr-item" data-id="${id}"><span>${v.ko}</span><span class="gm-cr-en">${v.en}</span></div>`
+                ).join("");
+
+                resultsEl.querySelectorAll(".gm-cr-item").forEach(item => {
+                    item.onclick = () => {
+                        addCountryToModal(item.dataset.id);
+                        input.value = "";
+                        resultsEl.classList.remove("visible");
+                        input.focus();
+                    };
+                });
+
+                resultsEl.classList.add("visible");
+            };
+
+            // Hide results when clicking outside
+            document.getElementById("group-modal").addEventListener("click", (e) => {
+                if (!e.target.closest(".gm-country-search-wrap")) {
+                    resultsEl.classList.remove("visible");
+                }
+            });
+
+            // Add selected countries from map
+            document.getElementById("gm-add-selected").onclick = () => {
+                if (state.selectedCountries.size === 0) {
+                    showToast("⚠️ 먼저 지도에서 국가를 선택하세요");
+                    return;
+                }
+                let added = 0;
+                state.selectedCountries.forEach(id => {
+                    if (!modalGroupCountries.has(id)) {
+                        modalGroupCountries.add(id);
+                        added++;
+                    }
+                });
+                renderModalCountryList();
+                if (added > 0) showToast(`✅ ${added}개국이 추가되었습니다`);
+                else showToast("ℹ️ 이미 모두 추가된 국가입니다");
+            };
         }
 
         function deleteGroup(id) {
@@ -1550,33 +2302,70 @@
 
         function renderGroupList() {
             const container = document.getElementById("group-list");
-            if (!state.groups.length) { container.innerHTML = '<span class="empty-msg">선택한 국가로 그룹을 만들어보세요</span>'; return; }
-            container.innerHTML = state.groups.map(g => `
+            if (!state.groups.length) { container.innerHTML = '<span class="empty-msg">그룹을 만들어 국가를 관리하세요</span>'; return; }
+            container.innerHTML = state.groups.map(g => {
+                const countryNames = g.countries.slice(0, 5).map(id => {
+                    const info = CN[id];
+                    return info ? info.ko : id;
+                }).join(", ");
+                const moreCount = g.countries.length > 5 ? ` 외 ${g.countries.length - 5}개국` : "";
+                const preview = g.countries.length > 0
+                    ? `<div style="font-size:11px;color:var(--text-secondary);padding:4px 0 0 22px;line-height:1.5">${countryNames}${moreCount}</div>`
+                    : `<div style="font-size:11px;color:var(--text-secondary);padding:4px 0 0 22px;font-style:italic">비어있음 — 편집으로 국가를 추가하세요</div>`;
+                return `
     <div class="group-card" onclick="selectGroup('${g.id}')">
       <div class="group-header">
         <div class="group-dot" style="background:${g.color}"></div>
         <span class="group-name">${g.name}</span>
         <span class="group-count">${g.countries.length}개국</span>
         <div class="group-actions">
+          <button onclick="event.stopPropagation();addSelectedToGroup('${g.id}')" title="선택된 국가 추가">➕</button>
           <button onclick="event.stopPropagation();openGroupModal('${g.id}')" title="편집">✏️</button>
           <button onclick="event.stopPropagation();deleteGroup('${g.id}')" title="삭제">🗑️</button>
         </div>
       </div>
-    </div>
-  `).join("");
+      ${preview}
+    </div>`;
+            }).join("");
+        }
+
+        function addSelectedToGroup(groupId) {
+            const g = state.groups.find(g => g.id === groupId);
+            if (!g) return;
+            if (state.selectedCountries.size === 0) {
+                showToast("⚠️ 먼저 지도에서 국가를 선택하세요");
+                return;
+            }
+            let added = 0;
+            state.selectedCountries.forEach(id => {
+                if (!g.countries.includes(id)) {
+                    g.countries.push(id);
+                    state.countryColors[id] = g.color;
+                    added++;
+                }
+            });
+            if (added > 0) {
+                showToast(`✅ ${added}개국이 "${g.name}" 그룹에 추가되었습니다`);
+                renderAll(); scheduleSave();
+            } else {
+                showToast("ℹ️ 이미 모두 추가된 국가입니다");
+            }
         }
 
         function renderMarkerList() {
             const container = document.getElementById("marker-list");
-            if (!state.markers.length) { container.innerHTML = '<span class="empty-msg">마커 모드에서 지도를 클릭하세요</span>'; return; }
-            container.innerHTML = state.markers.map(m => `
-    <div class="marker-card">
+            if (!state.markers.length) { container.innerHTML = '<span class="empty-msg">도시 마커를 추가하거나, 마커 모드에서 지도를 직접 클릭하세요</span>'; return; }
+            container.innerHTML = state.markers.map(m => {
+                const subInfo = m.country ? `<span style="font-size:10px;color:var(--text-secondary)">${m.country}${m.city ? " · " + m.city : ""}</span>` : "";
+                return `
+    <div class="marker-card" style="flex-wrap:wrap">
       <span class="marker-icon">📌</span>
       <span class="mc-label" title="${m.label}">${m.label}</span>
       <button onclick="openMarkerModal('${m.id}')" title="편집">✏️</button>
       <button onclick="deleteMarker('${m.id}')" title="삭제">🗑️</button>
-    </div>
-  `).join("");
+      ${subInfo ? `<div style="width:100%;padding-left:30px">${subInfo}</div>` : ""}
+    </div>`;
+            }).join("");
         }
 
         function renderMarkers() {
@@ -1677,19 +2466,131 @@
             showToast("📋 JSON 내보내기 완료!");
         }
 
-        // ===== PNG EXPORT (FIXED: full map at 16:9) =====
+        // ===== PNG EXPORT =====
+        let pngBgMode = "ocean"; // ocean | transparent | white | custom
+        let pngCustomBg = "#1a1a2e";
+        let pngResW = 3840;
+
+        function initPngModal() {
+            // Background option selection
+            document.querySelectorAll(".png-bg-option").forEach(opt => {
+                opt.onclick = () => {
+                    document.querySelectorAll(".png-bg-option").forEach(o => o.classList.remove("active"));
+                    opt.classList.add("active");
+                    pngBgMode = opt.dataset.bg;
+                    document.getElementById("png-custom-color-field").classList.toggle("hidden", pngBgMode !== "custom");
+                    updatePngPreview();
+                };
+            });
+
+            // Resolution selection
+            document.querySelectorAll(".png-res-option").forEach(opt => {
+                opt.onclick = () => {
+                    document.querySelectorAll(".png-res-option").forEach(o => o.classList.remove("active"));
+                    opt.classList.add("active");
+                    pngResW = parseInt(opt.dataset.res);
+                    opt.querySelector("input").checked = true;
+                };
+            });
+
+            // Custom color
+            document.getElementById("png-custom-bg-color").oninput = (e) => {
+                pngCustomBg = e.target.value;
+                document.getElementById("png-custom-bg-hex").value = pngCustomBg;
+                document.getElementById("png-custom-preview").style.background = pngCustomBg;
+                updatePngPreview();
+            };
+            document.getElementById("png-custom-bg-hex").onchange = (e) => {
+                if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+                    pngCustomBg = e.target.value;
+                    document.getElementById("png-custom-bg-color").value = pngCustomBg;
+                    document.getElementById("png-custom-preview").style.background = pngCustomBg;
+                    updatePngPreview();
+                }
+            };
+
+            // Buttons
+            document.getElementById("png-modal-close").onclick = closePngModal;
+            document.getElementById("png-modal-cancel").onclick = closePngModal;
+            document.getElementById("png-modal").onclick = (e) => {
+                if (e.target === e.currentTarget) closePngModal();
+            };
+            document.getElementById("png-modal-export").onclick = () => {
+                closePngModal();
+                exportPng();
+            };
+        }
+
+        function openPngModal() {
+            document.getElementById("png-modal").classList.remove("hidden");
+            updatePngPreview();
+        }
+
+        function closePngModal() {
+            document.getElementById("png-modal").classList.add("hidden");
+        }
+
+        function getPngBgColor() {
+            switch (pngBgMode) {
+                case "ocean": return "#0C1222";
+                case "white": return "#FFFFFF";
+                case "custom": return pngCustomBg;
+                case "transparent": return null; // null = no background
+            }
+        }
+
+        function updatePngPreview() {
+            const canvas = document.getElementById("png-preview-canvas");
+            const ctx = canvas.getContext("2d");
+            const w = 320, h = 180;
+            canvas.width = w; canvas.height = h;
+
+            const bgColor = getPngBgColor();
+
+            // Draw checker pattern for transparent
+            if (!bgColor) {
+                const size = 8;
+                for (let y = 0; y < h; y += size) {
+                    for (let x = 0; x < w; x += size) {
+                        ctx.fillStyle = ((x / size + y / size) % 2 === 0) ? "#ccc" : "#fff";
+                        ctx.fillRect(x, y, size, size);
+                    }
+                }
+            } else {
+                ctx.fillStyle = bgColor;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // Draw simplified map preview
+            if (geoData) {
+                const previewProjection = d3.geoNaturalEarth1().fitSize([w, h], geoData);
+                const previewPath = d3.geoPath().projection(previewProjection);
+                geoData.features.forEach(feat => {
+                    const id = String(feat.id);
+                    ctx.beginPath();
+                    const path2d = new Path2D(previewPath(feat));
+                    ctx.fillStyle = state.countryColors[id] || "#64748B";
+                    ctx.fill(path2d);
+                    ctx.strokeStyle = bgColor === "#FFFFFF" ? "#ccc" : "#1E293B";
+                    ctx.lineWidth = 0.3;
+                    ctx.stroke(path2d);
+                });
+            }
+        }
+
         async function exportPng() {
             showToast("📸 PNG 생성 중...");
 
-            // 16:9 output at 4K resolution
-            const exportW = 3840;
-            const exportH = 2160;
+            const exportW = pngResW;
+            const exportH = Math.round(pngResW * 9 / 16);
+            const bgColor = getPngBgColor();
+            const isTransparent = !bgColor;
 
-            // Create a fresh projection fitted to the full export canvas (ignores current zoom/pan)
+            // Create a fresh projection
             const exportProjection = d3.geoNaturalEarth1().fitSize([exportW, exportH], geoData);
             const exportPath = d3.geoPath().projection(exportProjection);
 
-            // Build a standalone SVG from scratch with all countries re-projected
+            // Build SVG
             const ns = "http://www.w3.org/2000/svg";
             const newSvg = document.createElementNS(ns, "svg");
             newSvg.setAttribute("xmlns", ns);
@@ -1697,20 +2598,25 @@
             newSvg.setAttribute("height", exportH);
             newSvg.setAttribute("viewBox", `0 0 ${exportW} ${exportH}`);
 
-            // Ocean background
-            const bgRect = document.createElementNS(ns, "rect");
-            bgRect.setAttribute("width", exportW);
-            bgRect.setAttribute("height", exportH);
-            bgRect.setAttribute("fill", "#0C1222");
-            newSvg.appendChild(bgRect);
+            // Background (only if not transparent)
+            if (!isTransparent) {
+                const bgRect = document.createElementNS(ns, "rect");
+                bgRect.setAttribute("width", exportW);
+                bgRect.setAttribute("height", exportH);
+                bgRect.setAttribute("fill", bgColor);
+                newSvg.appendChild(bgRect);
+            }
 
-            // Draw every country with current colors
+            // Determine border color based on background
+            const borderColor = bgColor === "#FFFFFF" ? "#cccccc" : "#1E293B";
+
+            // Draw every country
             geoData.features.forEach(feat => {
                 const id = String(feat.id);
                 const p = document.createElementNS(ns, "path");
                 p.setAttribute("d", exportPath(feat));
                 p.setAttribute("fill", state.countryColors[id] || "#64748B");
-                p.setAttribute("stroke", "#1E293B");
+                p.setAttribute("stroke", borderColor);
                 p.setAttribute("stroke-width", "0.5");
                 newSvg.appendChild(p);
             });
@@ -1742,11 +2648,12 @@
                 }
 
                 if (m.label) {
+                    const labelColor = (bgColor === "#FFFFFF") ? "#333" : "#F1F5F9";
                     const text = document.createElementNS(ns, "text");
                     text.setAttribute("x", x);
                     text.setAttribute("y", y - s / 2 - 6);
                     text.setAttribute("text-anchor", "middle");
-                    text.setAttribute("fill", "#F1F5F9");
+                    text.setAttribute("fill", labelColor);
                     text.setAttribute("font-size", "14");
                     text.setAttribute("font-family", "Noto Sans KR, sans-serif");
                     text.textContent = m.label;
@@ -1754,7 +2661,7 @@
                 }
             });
 
-            // Serialize SVG → Image → Canvas → PNG download
+            // Serialize → Image → Canvas → PNG
             const svgData = new XMLSerializer().serializeToString(newSvg);
             const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
             const url = URL.createObjectURL(svgBlob);
@@ -1765,14 +2672,17 @@
                 canvas.width = exportW;
                 canvas.height = exportH;
                 const ctx = canvas.getContext("2d");
+                // For transparent: canvas is already transparent by default
+                // For colored: draw the SVG (which includes the bg rect)
                 ctx.drawImage(img, 0, 0, exportW, exportH);
                 canvas.toBlob((blob) => {
                     const link = document.createElement("a");
-                    link.download = `world-map-${Date.now()}.png`;
+                    const suffix = isTransparent ? "-transparent" : "";
+                    link.download = `world-map${suffix}-${Date.now()}.png`;
                     link.href = URL.createObjectURL(blob);
                     link.click();
                     URL.revokeObjectURL(url);
-                    showToast("📸 PNG 내보내기 완료! (3840×2160)");
+                    showToast(`📸 PNG 내보내기 완료! (${exportW}×${exportH}${isTransparent ? " · 투명배경" : ""})`);
                 }, "image/png");
             };
             img.onerror = () => { showToast("❌ PNG 생성 실패"); URL.revokeObjectURL(url); };
@@ -1780,6 +2690,269 @@
         }
 
         // ===== TOAST =====
+        // ===== CITY MARKER MODAL =====
+        let citySearchTimeout = null;
+        let selectedCityData = null;
+
+        function initCityModal() {
+            // Populate country dropdown sorted by Korean name
+            const select = document.getElementById("city-country-select");
+            const sorted = Object.entries(CN).sort((a, b) => a[1].ko.localeCompare(b[1].ko, 'ko'));
+            sorted.forEach(([id, info]) => {
+                const opt = document.createElement("option");
+                opt.value = id;
+                opt.textContent = `${info.ko} (${info.en})`;
+                select.appendChild(opt);
+            });
+
+            // Country selection enables city search
+            select.onchange = () => {
+                const cityInput = document.getElementById("city-search-input");
+                const hasCountry = !!select.value;
+                cityInput.disabled = !hasCountry;
+                if (hasCountry) {
+                    cityInput.placeholder = `${CN[select.value].ko}의 도시를 검색하세요...`;
+                    cityInput.value = "";
+                    cityInput.focus();
+                } else {
+                    cityInput.placeholder = "도시 이름을 입력하세요 (한/영)...";
+                }
+                document.getElementById("city-results").classList.remove("has-results");
+                resetCitySelection();
+            };
+
+            // City search with debounce
+            document.getElementById("city-search-input").oninput = () => {
+                clearTimeout(citySearchTimeout);
+                citySearchTimeout = setTimeout(searchCities, 400);
+            };
+
+            // Button handlers
+            document.getElementById("btn-city-marker").onclick = openCityModal;
+            document.getElementById("city-modal-close").onclick = closeCityModal;
+            document.getElementById("city-modal-cancel").onclick = closeCityModal;
+            document.getElementById("city-modal").onclick = (e) => {
+                if (e.target === e.currentTarget) closeCityModal();
+            };
+            document.getElementById("city-modal-confirm").onclick = confirmCityMarker;
+            document.getElementById("city-manual-place").onclick = () => {
+                closeCityModal();
+                // Switch to marker mode
+                state.mode = "marker";
+                document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+                document.querySelector('.mode-btn[data-mode="marker"]').classList.add("active");
+                svg?.style("cursor", "crosshair");
+                updateStatusBar();
+                showToast("📌 지도를 클릭하여 마커를 배치하세요");
+            };
+        }
+
+        function openCityModal() {
+            selectedCityData = null;
+            document.getElementById("city-country-select").value = "";
+            document.getElementById("city-search-input").value = "";
+            document.getElementById("city-search-input").disabled = true;
+            document.getElementById("city-marker-label").value = "";
+            document.getElementById("city-marker-label").disabled = true;
+            document.getElementById("city-marker-image").value = "";
+            document.getElementById("city-marker-image").disabled = true;
+            document.getElementById("city-results").classList.remove("has-results");
+            document.getElementById("city-modal-confirm").disabled = true;
+            resetCitySelection();
+
+            // If a country is currently selected on the map, pre-select it
+            if (state.selectedCountries.size === 1) {
+                const countryId = [...state.selectedCountries][0];
+                if (CN[countryId]) {
+                    document.getElementById("city-country-select").value = countryId;
+                    document.getElementById("city-country-select").dispatchEvent(new Event("change"));
+                }
+            }
+
+            document.getElementById("city-modal").classList.remove("hidden");
+        }
+
+        function closeCityModal() {
+            document.getElementById("city-modal").classList.add("hidden");
+            selectedCityData = null;
+        }
+
+        function resetCitySelection() {
+            selectedCityData = null;
+            document.getElementById("city-selected-info").classList.remove("visible");
+            document.getElementById("city-marker-label").disabled = true;
+            document.getElementById("city-marker-label").value = "";
+            document.getElementById("city-marker-image").disabled = true;
+            document.getElementById("city-modal-confirm").disabled = true;
+        }
+
+        async function searchCities() {
+            const query = document.getElementById("city-search-input").value.trim();
+            const countryId = document.getElementById("city-country-select").value;
+            const resultsEl = document.getElementById("city-results");
+            const spinner = document.getElementById("city-spinner");
+
+            if (!query || query.length < 1) {
+                resultsEl.classList.remove("has-results");
+                return;
+            }
+
+            spinner.classList.add("active");
+            resetCitySelection();
+
+            try {
+                const alpha2 = ISO_A2[countryId] || "";
+                // Use Open-Meteo Geocoding API (free, no key required)
+                const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=20&language=ko&format=json`;
+                const resp = await fetch(url);
+                const data = await resp.json();
+
+                if (!data.results || !data.results.length) {
+                    resultsEl.innerHTML = '<div class="city-no-result">검색 결과가 없습니다. 영어로도 검색해보세요.</div>';
+                    resultsEl.classList.add("has-results");
+                    spinner.classList.remove("active");
+                    return;
+                }
+
+                // Filter by country code and prioritize by population
+                let filtered = data.results;
+                if (alpha2) {
+                    const countryFiltered = filtered.filter(r => r.country_code === alpha2);
+                    // If country-filtered results exist, use them; otherwise show all with labels
+                    if (countryFiltered.length > 0) {
+                        filtered = countryFiltered;
+                    }
+                }
+
+                // Sort by population (largest first)
+                filtered.sort((a, b) => (b.population || 0) - (a.population || 0));
+                filtered = filtered.slice(0, 10);
+
+                resultsEl.innerHTML = filtered.map((city, i) => {
+                    const pop = city.population ? formatPopulation(city.population) : "";
+                    const admin = city.admin1 || "";
+                    const countryLabel = city.country_code !== alpha2 ? ` · ${city.country || city.country_code}` : "";
+                    const metaParts = [admin, pop, countryLabel].filter(Boolean);
+                    return `<div class="city-result-item" data-idx="${i}">
+                        <span class="city-result-name">📍 ${city.name}</span>
+                        <span class="city-meta">${metaParts.join(" · ")}</span>
+                    </div>`;
+                }).join("");
+
+                // Store data for selection
+                resultsEl._cityData = filtered;
+
+                resultsEl.querySelectorAll(".city-result-item").forEach(item => {
+                    item.onclick = () => {
+                        const idx = parseInt(item.dataset.idx);
+                        const city = filtered[idx];
+                        selectCity(city);
+                    };
+                });
+
+                resultsEl.classList.add("has-results");
+            } catch (err) {
+                resultsEl.innerHTML = '<div class="city-no-result">⚠️ 검색 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.</div>';
+                resultsEl.classList.add("has-results");
+                console.error("City search error:", err);
+            }
+
+            spinner.classList.remove("active");
+        }
+
+        function selectCity(city) {
+            selectedCityData = {
+                name: city.name,
+                lat: city.latitude,
+                lng: city.longitude,
+                admin: city.admin1 || "",
+                country: city.country || "",
+                population: city.population || 0
+            };
+
+            // Show selected city info
+            const infoEl = document.getElementById("city-selected-info");
+            document.getElementById("city-sel-name").textContent = `📍 ${city.name}${city.admin1 ? " · " + city.admin1 : ""}`;
+            document.getElementById("city-sel-coord").textContent = `위도: ${city.latitude.toFixed(4)} · 경도: ${city.longitude.toFixed(4)}${city.population ? " · 인구: " + formatPopulation(city.population) : ""}`;
+            infoEl.classList.add("visible");
+
+            // Enable label and confirm
+            const labelInput = document.getElementById("city-marker-label");
+            labelInput.disabled = false;
+            labelInput.value = city.name;
+            document.getElementById("city-marker-image").disabled = false;
+            document.getElementById("city-modal-confirm").disabled = false;
+
+            // Hide results
+            document.getElementById("city-results").classList.remove("has-results");
+            document.getElementById("city-search-input").value = city.name;
+        }
+
+        function confirmCityMarker() {
+            if (!selectedCityData) return;
+
+            const label = document.getElementById("city-marker-label").value.trim() || selectedCityData.name;
+            const countryId = document.getElementById("city-country-select").value;
+            const countryInfo = CN[countryId];
+
+            const marker = {
+                id: "marker-" + Date.now(),
+                lat: selectedCityData.lat,
+                lng: selectedCityData.lng,
+                label: label,
+                country: countryInfo ? countryInfo.ko : "",
+                city: selectedCityData.name,
+                imageUrl: null,
+                size: 24,
+                createdAt: new Date().toISOString()
+            };
+
+            // Handle image upload if present
+            const fileInput = document.getElementById("city-marker-image");
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const maxS = 64;
+                        let w = img.width, h = img.height;
+                        if (w > maxS || h > maxS) { const r = Math.min(maxS / w, maxS / h); w *= r; h *= r; }
+                        canvas.width = w; canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        marker.imageUrl = canvas.toDataURL("image/png");
+                        state.markers.push(marker);
+                        renderAll(); scheduleSave();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                state.markers.push(marker);
+                renderAll(); scheduleSave();
+            }
+
+            // Zoom to the marker location
+            const [x, y] = projection([selectedCityData.lng, selectedCityData.lat]);
+            if (isFinite(x) && isFinite(y)) {
+                const container = document.getElementById("map-container");
+                const w = container.clientWidth, h = container.clientHeight;
+                svg.transition().duration(750).call(
+                    zoomBehavior.transform,
+                    d3.zoomIdentity.translate(w / 2, h / 2).scale(5).translate(-x, -y)
+                );
+            }
+
+            showToast(`📌 ${label} 마커가 생성되었습니다!`);
+            closeCityModal();
+        }
+
+        function formatPopulation(pop) {
+            if (pop >= 1000000) return (pop / 1000000).toFixed(1) + "M";
+            if (pop >= 1000) return (pop / 1000).toFixed(0) + "K";
+            return String(pop);
+        }
+
         function showToast(msg) {
             let t = document.getElementById("toast");
             if (!t) {
