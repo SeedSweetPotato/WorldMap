@@ -497,6 +497,28 @@
             min-width: 0
         }
 
+        .global-color-section {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border)
+        }
+
+        .global-color-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary)
+        }
+
+        .global-color-info {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--text-secondary)
+        }
+
         #custom-color-wrap {
             display: flex;
             gap: 8px;
@@ -1481,6 +1503,16 @@
                     <button class="tool-btn" id="btn-apply-color">선택에 적용</button>
                     <button class="tool-btn" id="btn-clear-color">초기화</button>
                 </div>
+                <div class="global-color-section">
+                    <div class="global-color-header">
+                        <span>🌍 전체 배경색</span>
+                        <span class="global-color-info" id="ungrouped-count"></span>
+                    </div>
+                    <div class="color-actions">
+                        <button class="tool-btn" id="btn-global-color">그룹 외 국가에 적용</button>
+                        <button class="tool-btn" id="btn-global-reset">그룹 외 초기화</button>
+                    </div>
+                </div>
             </div>
             <div class="sb-section" id="sec-marker-groups">
                 <div class="sb-title">📂 마커 그룹 <button id="btn-create-mgroup">+ 새 그룹</button></div>
@@ -2160,6 +2192,27 @@
                 state.selectedCountries.forEach(id => { delete state.countryColors[id]; });
                 renderAll(); scheduleSave();
             };
+            document.getElementById("btn-global-color").onclick = () => {
+                const ungrouped = getUngroupedCountryIds();
+                if (!ungrouped.length) { showToast("ℹ️ 모든 국가가 그룹에 속해 있습니다"); return; }
+                ungrouped.forEach(id => { state.countryColors[id] = state.currentColor; });
+                renderAll(); scheduleSave();
+                showToast(`🌍 그룹 미소속 ${ungrouped.length}개국 색상 변경`);
+            };
+            document.getElementById("btn-global-reset").onclick = () => {
+                const ungrouped = getUngroupedCountryIds();
+                if (!ungrouped.length) { showToast("ℹ️ 모든 국가가 그룹에 속해 있습니다"); return; }
+                ungrouped.forEach(id => { delete state.countryColors[id]; });
+                renderAll(); scheduleSave();
+                showToast(`🌍 그룹 미소속 ${ungrouped.length}개국 색상 초기화`);
+            };
+        }
+
+        function getUngroupedCountryIds() {
+            if (!geoData) return [];
+            const grouped = new Set();
+            state.groups.forEach(g => g.countries.forEach(cid => grouped.add(cid)));
+            return geoData.features.map(f => String(f.id)).filter(id => !grouped.has(id));
         }
 
         function setCurrentColor(c) {
@@ -2693,6 +2746,15 @@
             renderMarkerList();
             renderMarkers();
             updateStatusBar();
+            updateUngroupedCount();
+        }
+
+        function updateUngroupedCount() {
+            const ungrouped = getUngroupedCountryIds();
+            const total = geoData ? geoData.features.length : 0;
+            const grouped = total - ungrouped.length;
+            document.getElementById("ungrouped-count").textContent =
+                `${ungrouped.length}개국 대상 (${grouped}개국 그룹 제외)`;
         }
 
         function renderMap() {
