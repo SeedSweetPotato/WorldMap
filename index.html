@@ -735,6 +735,181 @@
             height: auto
         }
 
+        /* Marker Edit Modal */
+        .mkr-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--bg-surface);
+            outline: none
+        }
+
+        .mkr-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: 2px solid var(--bg-primary)
+        }
+
+        .mkr-preset-colors {
+            display: flex;
+            gap: 3px;
+            flex-wrap: wrap;
+            max-width: 160px
+        }
+
+        .mkr-pc-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all .15s
+        }
+
+        .mkr-pc-dot:hover {
+            transform: scale(1.2);
+            border-color: #fff
+        }
+
+        .mkr-image-area {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start
+        }
+
+        .mkr-image-preview {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            border: 2px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--bg-surface)
+        }
+
+        .mkr-image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .mkr-no-image {
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-align: center
+        }
+
+        .mkr-image-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .mkr-upload-btn,
+        .mkr-remove-img-btn {
+            font-size: 11px !important;
+            padding: 6px 10px !important;
+            white-space: nowrap;
+            cursor: pointer
+        }
+
+        /* Batch Edit in MGroup */
+        .mgbatch-section {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: rgba(59, 130, 246, .03)
+        }
+
+        .mgbatch-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        .mgbatch-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            min-width: 60px;
+            flex-shrink: 0
+        }
+
+        .mgbatch-apply-btn {
+            font-size: 10px !important;
+            padding: 4px 10px !important;
+            white-space: nowrap;
+            flex-shrink: 0
+        }
+
+        /* Marker Group Expandable List */
+        .mgroup-expand {
+            padding: 4px 0 2px 22px;
+            max-height: 300px;
+            overflow-y: auto;
+            transition: max-height .3s ease, opacity .2s
+        }
+
+        .mgroup-expand.mgroup-collapsed {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding: 0 0 0 22px
+        }
+
+        .mgroup-marker-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px 4px 0;
+            border-bottom: 1px solid rgba(71, 85, 105, .2)
+        }
+
+        .mgroup-marker-item:last-child {
+            border-bottom: none
+        }
+
+        .mgroup-remove-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 4px;
+            line-height: 1;
+            opacity: .4;
+            transition: all .15s;
+            flex-shrink: 0
+        }
+
+        .mgroup-remove-btn:hover {
+            opacity: 1;
+            color: #EF4444
+        }
+
+        .mgroup-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 10px;
+            padding: 0 4px;
+            transition: transform .2s;
+            flex-shrink: 0
+        }
+
+        .mgroup-toggle-btn:hover {
+            color: var(--text-primary)
+        }
+
         /* Group Modal Extended */
         .group-modal {
             width: 520px;
@@ -1307,6 +1482,10 @@
                     <button class="tool-btn" id="btn-clear-color">초기화</button>
                 </div>
             </div>
+            <div class="sb-section" id="sec-marker-groups">
+                <div class="sb-title">📂 마커 그룹 <button id="btn-create-mgroup">+ 새 그룹</button></div>
+                <div id="mgroup-list"><span class="empty-msg">마커를 그룹으로 묶어 관리하세요</span></div>
+            </div>
             <div class="sb-section" id="sec-markers">
                 <div class="sb-title">📌 마커 <button id="btn-city-marker">🏙️ 도시 마커 추가</button></div>
                 <div id="marker-list"><span class="empty-msg">도시 마커를 추가하거나, 마커 모드에서 지도를 직접 클릭하세요</span></div>
@@ -1360,17 +1539,45 @@
     </div>
 
     <div class="modal-overlay hidden" id="marker-modal">
-        <div class="modal">
-            <h3>마커 편집</h3>
-            <div class="modal-field">
-                <label>라벨</label>
-                <input type="text" id="modal-marker-label" placeholder="라벨 입력...">
+        <div class="modal city-modal">
+            <div class="city-modal-header">
+                <h3>📌 마커 편집</h3>
+                <button class="help-close" id="marker-modal-close-x">&times;</button>
             </div>
-            <div class="modal-field">
-                <label>아이콘 이미지 (선택)</label>
-                <input type="file" id="modal-marker-image" accept="image/*">
+            <div class="city-modal-body">
+                <div class="city-field">
+                    <label>라벨</label>
+                    <input type="text" id="modal-marker-label" placeholder="라벨 입력...">
+                </div>
+                <div class="city-field">
+                    <label>마커 색상</label>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input type="color" id="modal-marker-color" value="#EF4444" style="width:48px;height:36px;border:none;border-radius:4px;cursor:pointer;background:none">
+                        <input type="text" id="modal-marker-color-hex" value="#EF4444" maxlength="7" style="flex:1;padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--bg-surface);color:var(--text-primary);font-family:'JetBrains Mono',monospace;font-size:13px">
+                        <div class="mkr-preset-colors" id="mkr-preset-colors"></div>
+                    </div>
+                </div>
+                <div class="city-field">
+                    <label>마커 크기: <span id="modal-marker-size-val">24</span>px</label>
+                    <input type="range" id="modal-marker-size" min="8" max="64" value="24" class="mkr-slider">
+                </div>
+                <div class="city-field">
+                    <label>아이콘 이미지</label>
+                    <div class="mkr-image-area">
+                        <div class="mkr-image-preview" id="mkr-image-preview">
+                            <span class="mkr-no-image">이미지 없음</span>
+                        </div>
+                        <div class="mkr-image-btns">
+                            <label class="tool-btn mkr-upload-btn">
+                                📁 이미지 선택
+                                <input type="file" id="modal-marker-image" accept="image/*" style="display:none">
+                            </label>
+                            <button class="tool-btn mkr-remove-img-btn" id="mkr-remove-image">🗑️ 이미지 제거</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="modal-btns">
+            <div class="modal-btns" style="padding:14px 24px;border-top:1px solid var(--border);margin:0">
                 <button class="btn-cancel" id="marker-modal-cancel">취소</button>
                 <button class="btn-primary" id="marker-modal-confirm">저장</button>
             </div>
@@ -1445,6 +1652,68 @@
         </div>
     </div>
 
+    <!-- MARKER GROUP MODAL -->
+    <div class="modal-overlay hidden" id="mgroup-modal">
+        <div class="modal group-modal">
+            <div class="city-modal-header">
+                <h3 id="mgroup-modal-title">새 마커 그룹 만들기</h3>
+                <button class="help-close" id="mgroup-modal-close">&times;</button>
+            </div>
+            <div class="city-modal-body">
+                <div class="city-field">
+                    <label>그룹 이름</label>
+                    <input type="text" id="mgroup-name" placeholder="예: 유럽 주요 도시">
+                </div>
+                <div class="city-field">
+                    <label>그룹 색상</label>
+                    <input type="color" id="mgroup-color" value="#FF6B6B">
+                </div>
+                <div class="city-field mgbatch-section">
+                    <label>⚡ 일괄 적용 <small style="color:var(--text-secondary);font-weight:400">(소속 마커 전체에 적용)</small></label>
+                    <div class="mgbatch-row">
+                        <span class="mgbatch-label">마커 색상</span>
+                        <input type="color" id="mgroup-batch-color" value="#EF4444" style="width:36px;height:28px;border:none;border-radius:4px;cursor:pointer;background:none">
+                        <button class="tool-btn mgbatch-apply-btn" onclick="applyMGroupBatchColor()">적용</button>
+                    </div>
+                    <div class="mgbatch-row">
+                        <span class="mgbatch-label">마커 크기</span>
+                        <input type="range" id="mgroup-batch-size" min="8" max="64" value="24" class="mkr-slider" style="flex:1">
+                        <span id="mgroup-batch-size-val" style="font-size:11px;color:var(--text-secondary);min-width:32px;text-align:right">24px</span>
+                        <button class="tool-btn mgbatch-apply-btn" onclick="applyMGroupBatchSize()">적용</button>
+                    </div>
+                    <div class="mgbatch-row">
+                        <span class="mgbatch-label">이미지</span>
+                        <label class="tool-btn mgbatch-apply-btn" style="cursor:pointer">
+                            📁 일괄 변경
+                            <input type="file" id="mgroup-batch-image" accept="image/*" style="display:none">
+                        </label>
+                        <button class="tool-btn mgbatch-apply-btn" onclick="applyMGroupBatchRemoveImage()">🗑️ 일괄 제거</button>
+                    </div>
+                </div>
+                <div class="city-field">
+                    <label>마커 추가</label>
+                    <div class="gm-country-search-wrap">
+                        <input type="text" id="mgroup-marker-search" placeholder="마커 라벨로 검색..." autocomplete="off">
+                        <div class="gm-country-results" id="mgroup-search-results"></div>
+                    </div>
+                    <div class="gm-add-selected-wrap" style="display:flex;gap:6px;margin-top:8px">
+                        <button class="tool-btn gm-add-sel-btn" id="mgroup-add-all" title="모든 마커를 그룹에 추가" style="flex:1">➕ 모든 마커 추가</button>
+                    </div>
+                </div>
+                <div class="city-field">
+                    <label>소속 마커 <span id="mgroup-marker-count" class="gm-count-badge">0</span></label>
+                    <div class="gm-country-list" id="mgroup-marker-list">
+                        <div style="padding:16px;text-align:center"><span class="empty-msg">마커를 검색하여 추가하세요</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-btns" style="padding:14px 24px;border-top:1px solid var(--border);margin:0">
+                <button class="btn-cancel" id="mgroup-modal-cancel">취소</button>
+                <button class="btn-primary" id="mgroup-modal-confirm">만들기</button>
+            </div>
+        </div>
+    </div>
+
     <!-- CITY MARKER MODAL -->
     <div class="modal-overlay hidden" id="city-modal">
         <div class="modal city-modal">
@@ -1454,29 +1723,29 @@
             </div>
             <div class="city-modal-body">
                 <div class="city-field">
-                    <label>1. 국가 선택</label>
-                    <select id="city-country-select">
-                        <option value="">-- 국가를 선택하세요 --</option>
-                    </select>
-                </div>
-                <div class="city-field">
-                    <label>2. 도시 검색</label>
+                    <label>도시 검색</label>
                     <div class="city-search-wrap">
-                        <input type="text" id="city-search-input" placeholder="도시 이름을 입력하세요 (한/영)..." disabled autocomplete="off">
+                        <input type="text" id="city-search-input" placeholder="도시 이름을 입력하세요 (한/영)..." autocomplete="off">
                         <span class="city-spinner" id="city-spinner">⏳</span>
                     </div>
                     <div class="city-results" id="city-results"></div>
+                </div>
+                <div class="city-field">
+                    <label>국가 필터 <small style="color:var(--text-secondary);font-weight:400">(선택사항 — 결과를 특정 국가로 좁힐 수 있습니다)</small></label>
+                    <select id="city-country-select">
+                        <option value="">전체 국가</option>
+                    </select>
                 </div>
                 <div class="city-selected-info" id="city-selected-info">
                     <div class="city-sel-name" id="city-sel-name"></div>
                     <div class="city-sel-coord" id="city-sel-coord"></div>
                 </div>
                 <div class="city-field">
-                    <label>3. 라벨 (선택)</label>
+                    <label>라벨 <small style="color:var(--text-secondary);font-weight:400">(선택)</small></label>
                     <input type="text" id="city-marker-label" placeholder="마커에 표시할 이름..." disabled>
                 </div>
                 <div class="city-field">
-                    <label>4. 아이콘 이미지 (선택)</label>
+                    <label>아이콘 이미지 <small style="color:var(--text-secondary);font-weight:400">(선택)</small></label>
                     <input type="file" id="city-marker-image" accept="image/*" disabled>
                 </div>
             </div>
@@ -1585,40 +1854,38 @@
                 </div>
                 <!-- 마커 -->
                 <div class="help-content" id="help-marker">
-                    <h4>🏙️ 도시 마커 (추천)</h4>
+                    <h4>🏙️ 도시 마커 추가</h4>
                     <div class="help-step">
                         <span class="step-num">1</span>
                         <span>사이드바 마커 패널에서 <strong>🏙️ 도시 마커 추가</strong> 버튼을 클릭합니다.</span>
                     </div>
                     <div class="help-step">
                         <span class="step-num">2</span>
-                        <span><strong>국가</strong>를 선택합니다. 지도에서 국가가 이미 선택되어 있으면 자동 설정됩니다.</span>
+                        <span>도시 이름을 <strong>한국어 또는 영어</strong>로 바로 검색합니다. 국가 필터는 선택사항입니다.</span>
                     </div>
                     <div class="help-step">
                         <span class="step-num">3</span>
-                        <span>도시 이름을 <strong>한국어 또는 영어</strong>로 검색합니다. 인구수와 행정구역 정보가 함께 표시됩니다.</span>
-                    </div>
-                    <div class="help-step">
-                        <span class="step-num">4</span>
                         <span>검색 결과에서 도시를 선택하면 좌표가 자동 설정되고, <strong>마커 생성</strong> 버튼이 활성화됩니다.</span>
                     </div>
-                    <p class="help-tip">💡 도시 데이터는 Open-Meteo Geocoding API에서 실시간으로 가져옵니다. 인터넷 연결이 필요합니다.</p>
+                    <p class="help-tip">💡 국가 필터 없이도 전 세계 도시를 바로 검색할 수 있습니다. 결과를 좁히고 싶을 때만 국가 필터를 사용하세요.</p>
                     <h4>📍 수동 마커 배치</h4>
-                    <div class="help-step">
-                        <span class="step-num">1</span>
-                        <span>상단에서 <strong>📌 마커</strong> 모드로 전환합니다.</span>
-                    </div>
-                    <div class="help-step">
-                        <span class="step-num">2</span>
-                        <span>지도 위 원하는 위치를 <strong>클릭</strong>하면 마커가 생성됩니다.</span>
-                    </div>
+                    <p>상단에서 <strong>📌 마커</strong> 모드 전환 후 지도를 직접 클릭하면 해당 위치에 마커가 생성됩니다.</p>
                     <h4>마커 조작</h4>
                     <table class="help-table">
                         <tr><td class="help-key">드래그</td><td>마커 위치 이동</td></tr>
                         <tr><td class="help-key">더블 클릭</td><td>라벨/이미지 편집</td></tr>
                         <tr><td class="help-key">우클릭</td><td>마커 삭제</td></tr>
                     </table>
-                    <p class="help-tip">💡 마커 이미지는 64×64px로 자동 리사이즈됩니다. PNG, JPG, SVG 등 대부분의 이미지 형식을 지원합니다.</p>
+                    <h4>📂 마커 그룹</h4>
+                    <p>마커도 국가 그룹처럼 묶어서 관리할 수 있습니다.</p>
+                    <table class="help-table">
+                        <tr><td class="help-key">+ 새 그룹</td><td>사이드바 "📂 마커 그룹" 패널에서 새 그룹 생성</td></tr>
+                        <tr><td class="help-key">모달 내 검색</td><td>라벨/국가/도시명으로 기존 마커를 검색하여 추가</td></tr>
+                        <tr><td class="help-key">➕ 버튼</td><td>마커 카드의 드롭다운으로 기존 그룹에 빠르게 추가</td></tr>
+                        <tr><td class="help-key">그룹 클릭</td><td>해당 그룹의 마커들을 지도에서 하이라이트</td></tr>
+                        <tr><td class="help-key">✏️ / 🗑️</td><td>그룹 편집 (마커 추가/제거) / 그룹 삭제</td></tr>
+                    </table>
+                    <p class="help-tip">💡 그룹에 속한 마커는 지도에서 그룹 색상의 원형 테두리로 표시됩니다.</p>
                 </div>
                 <!-- 저장 -->
                 <div class="help-content" id="help-save">
@@ -1632,8 +1899,9 @@
                     <h4>저장되는 데이터</h4>
                     <ul class="help-list">
                         <li>🎨 각 국가에 칠한 색상</li>
-                        <li>📁 만들어둔 그룹 (이름, 소속 국가, 색상)</li>
+                        <li>📁 만들어둔 국가 그룹 (이름, 소속 국가, 색상)</li>
                         <li>📌 배치한 마커 (좌표, 라벨, 이미지)</li>
+                        <li>📂 마커 그룹 (이름, 소속 마커, 색상)</li>
                     </ul>
                     <h4>자동 저장</h4>
                     <p>색상 변경, 그룹 생성, 마커 추가 등 편집 작업 시 <strong>자동으로 로컬에 저장</strong>됩니다. 별도로 저장 버튼을 누르지 않아도 됩니다.</p>
@@ -1745,6 +2013,7 @@
             countryColors: {},
             groups: [],
             markers: [],
+            markerGroups: [],
             currentColor: "#3B82F6",
             currentZoom: 1,
             editingGroupId: null,
@@ -1758,6 +2027,8 @@
             initColorGrid();
             initToolbar();
             initSidebar();
+            initMarkerModal();
+            initMarkerGroups();
             initCityModal();
             initPngModal();
             await initMap();
@@ -1959,6 +2230,8 @@
                     document.getElementById("help-modal").classList.add("hidden");
                     document.getElementById("city-modal").classList.add("hidden");
                     document.getElementById("png-modal").classList.add("hidden");
+                    closeMarkerModal();
+                    closeMGroupModal();
                     closeGroupModal();
                 }
             });
@@ -2013,10 +2286,7 @@
             document.getElementById("modal-cancel").onclick = closeGroupModal;
             document.getElementById("modal-confirm").onclick = confirmGroupModal;
             document.getElementById("modal-close-x").onclick = closeGroupModal;
-            document.getElementById("marker-modal-cancel").onclick = closeMarkerModal;
-            document.getElementById("marker-modal-confirm").onclick = confirmMarkerModal;
             document.getElementById("group-modal").onclick = (e) => { if (e.target === e.currentTarget) closeGroupModal(); };
-            document.getElementById("marker-modal").onclick = (e) => { if (e.target === e.currentTarget) closeMarkerModal(); };
             initGroupModalSearch();
         }
 
@@ -2220,8 +2490,22 @@
             const m = state.markers.find(m => m.id === id);
             if (!m) return;
             state.editingMarkerId = id;
+
             document.getElementById("modal-marker-label").value = m.label;
             document.getElementById("modal-marker-image").value = "";
+
+            // Color
+            const color = m.color || "#EF4444";
+            document.getElementById("modal-marker-color").value = color;
+            document.getElementById("modal-marker-color-hex").value = color;
+
+            // Size
+            document.getElementById("modal-marker-size").value = m.size || 24;
+            document.getElementById("modal-marker-size-val").textContent = m.size || 24;
+
+            // Image preview
+            updateMarkerImagePreview(m.imageUrl);
+
             document.getElementById("marker-modal").classList.remove("hidden");
             document.getElementById("modal-marker-label").focus();
         }
@@ -2231,10 +2515,87 @@
             state.editingMarkerId = null;
         }
 
+        function updateMarkerImagePreview(imageUrl) {
+            const preview = document.getElementById("mkr-image-preview");
+            if (imageUrl) {
+                preview.innerHTML = `<img src="${imageUrl}" alt="마커 이미지">`;
+                document.getElementById("mkr-remove-image").style.display = "";
+            } else {
+                preview.innerHTML = '<span class="mkr-no-image">이미지 없음</span>';
+                document.getElementById("mkr-remove-image").style.display = "none";
+            }
+        }
+
+        function initMarkerModal() {
+            document.getElementById("marker-modal-close-x").onclick = closeMarkerModal;
+            document.getElementById("marker-modal-cancel").onclick = closeMarkerModal;
+            document.getElementById("marker-modal-confirm").onclick = confirmMarkerModal;
+            document.getElementById("marker-modal").onclick = (e) => { if (e.target === e.currentTarget) closeMarkerModal(); };
+
+            // Color sync
+            document.getElementById("modal-marker-color").oninput = (e) => {
+                document.getElementById("modal-marker-color-hex").value = e.target.value;
+            };
+            document.getElementById("modal-marker-color-hex").onchange = (e) => {
+                if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+                    document.getElementById("modal-marker-color").value = e.target.value;
+                }
+            };
+
+            // Size slider
+            document.getElementById("modal-marker-size").oninput = (e) => {
+                document.getElementById("modal-marker-size-val").textContent = e.target.value;
+            };
+
+            // Preset colors
+            const presetEl = document.getElementById("mkr-preset-colors");
+            ["#EF4444","#F97316","#EAB308","#22C55E","#3B82F6","#8B5CF6","#EC4899","#FFFFFF","#000000"].forEach(c => {
+                const dot = document.createElement("div");
+                dot.className = "mkr-pc-dot";
+                dot.style.background = c;
+                if (c === "#FFFFFF") dot.style.border = "2px solid var(--border)";
+                dot.onclick = () => {
+                    document.getElementById("modal-marker-color").value = c;
+                    document.getElementById("modal-marker-color-hex").value = c;
+                };
+                presetEl.appendChild(dot);
+            });
+
+            // Image upload preview
+            document.getElementById("modal-marker-image").onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => updateMarkerImagePreview(ev.target.result);
+                    reader.readAsDataURL(file);
+                }
+            };
+
+            // Remove image
+            document.getElementById("mkr-remove-image").onclick = () => {
+                const m = state.markers.find(m => m.id === state.editingMarkerId);
+                if (m) { m.imageUrl = null; }
+                document.getElementById("modal-marker-image").value = "";
+                updateMarkerImagePreview(null);
+            };
+
+            // Batch mgroup controls
+            document.getElementById("mgroup-batch-size").oninput = (e) => {
+                document.getElementById("mgroup-batch-size-val").textContent = e.target.value + "px";
+            };
+            document.getElementById("mgroup-batch-image").onchange = (e) => {
+                applyMGroupBatchImage(e.target.files[0]);
+                e.target.value = "";
+            };
+        }
+
         function confirmMarkerModal() {
             const m = state.markers.find(m => m.id === state.editingMarkerId);
             if (!m) return;
             m.label = document.getElementById("modal-marker-label").value.trim() || "마커";
+            m.color = document.getElementById("modal-marker-color").value;
+            m.size = parseInt(document.getElementById("modal-marker-size").value) || 24;
+
             const fileInput = document.getElementById("modal-marker-image");
             if (fileInput.files[0]) {
                 const reader = new FileReader();
@@ -2257,8 +2618,70 @@
             closeMarkerModal(); renderAll(); scheduleSave();
         }
 
+        // ===== MARKER GROUP BATCH EDIT =====
+        function applyMGroupBatchColor() {
+            const color = document.getElementById("mgroup-batch-color").value;
+            let count = 0;
+            mgModalMarkers.forEach(mid => {
+                const m = state.markers.find(m => m.id === mid);
+                if (m) { m.color = color; count++; }
+            });
+            if (count) { showToast(`🎨 ${count}개 마커 색상이 변경되었습니다`); renderAll(); scheduleSave(); }
+            else showToast("⚠️ 적용할 마커가 없습니다");
+        }
+
+        function applyMGroupBatchSize() {
+            const size = parseInt(document.getElementById("mgroup-batch-size").value) || 24;
+            let count = 0;
+            mgModalMarkers.forEach(mid => {
+                const m = state.markers.find(m => m.id === mid);
+                if (m) { m.size = size; count++; }
+            });
+            if (count) { showToast(`📏 ${count}개 마커 크기가 ${size}px로 변경되었습니다`); renderAll(); scheduleSave(); }
+            else showToast("⚠️ 적용할 마커가 없습니다");
+        }
+
+        function applyMGroupBatchImage(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const maxS = 64;
+                    let w = img.width, h = img.height;
+                    if (w > maxS || h > maxS) { const r = Math.min(maxS / w, maxS / h); w *= r; h *= r; }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL("image/png");
+                    let count = 0;
+                    mgModalMarkers.forEach(mid => {
+                        const m = state.markers.find(m => m.id === mid);
+                        if (m) { m.imageUrl = dataUrl; count++; }
+                    });
+                    if (count) { showToast(`🖼️ ${count}개 마커 이미지가 변경되었습니다`); renderAll(); scheduleSave(); }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyMGroupBatchRemoveImage() {
+            let count = 0;
+            mgModalMarkers.forEach(mid => {
+                const m = state.markers.find(m => m.id === mid);
+                if (m && m.imageUrl) { m.imageUrl = null; count++; }
+            });
+            if (count) { showToast(`🗑️ ${count}개 마커 이미지가 제거되었습니다`); renderAll(); scheduleSave(); }
+            else showToast("⚠️ 이미지가 있는 마커가 없습니다");
+        }
+
         function deleteMarker(id) {
             state.markers = state.markers.filter(m => m.id !== id);
+            // Remove from all marker groups
+            state.markerGroups.forEach(mg => {
+                mg.markerIds = mg.markerIds.filter(mid => mid !== id);
+            });
             renderAll(); scheduleSave();
         }
 
@@ -2266,6 +2689,7 @@
             renderMap();
             renderSelectedList();
             renderGroupList();
+            renderMarkerGroupList();
             renderMarkerList();
             renderMarkers();
             updateStatusBar();
@@ -2356,14 +2780,26 @@
             const container = document.getElementById("marker-list");
             if (!state.markers.length) { container.innerHTML = '<span class="empty-msg">도시 마커를 추가하거나, 마커 모드에서 지도를 직접 클릭하세요</span>'; return; }
             container.innerHTML = state.markers.map(m => {
-                const subInfo = m.country ? `<span style="font-size:10px;color:var(--text-secondary)">${m.country}${m.city ? " · " + m.city : ""}</span>` : "";
+                const subInfo = m.country ? `${m.country}${m.city ? " · " + m.city : ""}` : "";
+                const belongGroups = state.markerGroups.filter(mg => mg.markerIds.includes(m.id));
+                const groupTags = belongGroups.map(mg =>
+                    `<span style="display:inline-block;padding:1px 6px;background:${mg.color}33;border:1px solid ${mg.color}66;border-radius:4px;font-size:9px;color:${mg.color}">${mg.name}</span>`
+                ).join(" ");
+                const availableGroups = state.markerGroups.filter(mg => !mg.markerIds.includes(m.id));
+                const addBtn = availableGroups.length > 0
+                    ? `<select onchange="if(this.value){addMarkerToMGroup(this.value,'${m.id}');this.value='';}" style="width:24px;height:22px;padding:0;border:1px solid var(--border);border-radius:4px;background:var(--bg-surface);color:var(--text-primary);font-size:10px;cursor:pointer;text-align:center" title="그룹에 추가"><option value="">➕</option>${availableGroups.map(mg => `<option value="${mg.id}">${mg.name}</option>`).join("")}</select>`
+                    : "";
+                const mColor = m.color || "#EF4444";
+                const hasImg = m.imageUrl ? `<img src="${m.imageUrl}" style="width:16px;height:16px;border-radius:3px;object-fit:contain">` : `<div style="width:14px;height:14px;border-radius:50%;background:${mColor};border:2px solid #fff;flex-shrink:0"></div>`;
+                const sizeInfo = m.size && m.size !== 24 ? `<span style="font-size:9px;color:var(--text-secondary);margin-left:2px">${m.size}px</span>` : "";
                 return `
     <div class="marker-card" style="flex-wrap:wrap">
-      <span class="marker-icon">📌</span>
-      <span class="mc-label" title="${m.label}">${m.label}</span>
+      <span class="marker-icon" style="display:flex;align-items:center">${hasImg}</span>
+      <span class="mc-label" title="${m.label}">${m.label}${sizeInfo}</span>
+      ${addBtn}
       <button onclick="openMarkerModal('${m.id}')" title="편집">✏️</button>
       <button onclick="deleteMarker('${m.id}')" title="삭제">🗑️</button>
-      ${subInfo ? `<div style="width:100%;padding-left:30px">${subInfo}</div>` : ""}
+      ${subInfo || groupTags ? `<div style="width:100%;padding-left:30px;display:flex;gap:4px;flex-wrap:wrap;align-items:center">${subInfo ? `<span style="font-size:10px;color:var(--text-secondary)">${subInfo}</span>` : ""}${groupTags}</div>` : ""}
     </div>`;
             }).join("");
         }
@@ -2379,6 +2815,17 @@
                     .attr("transform", `translate(${x},${y})`)
                     .datum(m);
 
+                // Group color ring
+                const belongGroup = state.markerGroups.find(mg => mg.markerIds.includes(m.id));
+                if (belongGroup) {
+                    g.append("circle")
+                        .attr("r", s / 2 + 4 / state.currentZoom)
+                        .attr("fill", "none")
+                        .attr("stroke", belongGroup.color)
+                        .attr("stroke-width", 2.5 / state.currentZoom)
+                        .attr("opacity", 0.7);
+                }
+
                 if (m.imageUrl) {
                     g.append("image")
                         .attr("href", m.imageUrl)
@@ -2387,7 +2834,7 @@
                 } else {
                     g.append("circle")
                         .attr("r", s / 2)
-                        .attr("fill", "#EF4444")
+                        .attr("fill", m.color || "#EF4444")
                         .attr("stroke", "#fff")
                         .attr("stroke-width", 2 / state.currentZoom)
                         .attr("opacity", 0.9);
@@ -2420,11 +2867,12 @@
         // ===== PERSISTENCE =====
         function saveToLocal() {
             const data = {
-                version: "1.0.0",
+                version: "1.1.0",
                 timestamp: new Date().toISOString(),
                 groups: state.groups,
                 countryColors: state.countryColors,
                 markers: state.markers,
+                markerGroups: state.markerGroups,
                 viewport: { zoom: state.currentZoom }
             };
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { console.warn("Save failed:", e); }
@@ -2441,6 +2889,7 @@
             if (data.groups) state.groups = data.groups;
             if (data.countryColors) state.countryColors = data.countryColors;
             if (data.markers) state.markers = data.markers;
+            if (data.markerGroups) state.markerGroups = data.markerGroups;
             renderAll();
         }
 
@@ -2451,11 +2900,12 @@
 
         function exportJson() {
             const data = {
-                version: "1.0.0",
+                version: "1.1.0",
                 timestamp: new Date().toISOString(),
                 groups: state.groups,
                 countryColors: state.countryColors,
-                markers: state.markers
+                markers: state.markers,
+                markerGroups: state.markerGroups
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
             const link = document.createElement("a");
@@ -2640,7 +3090,7 @@
                     circle.setAttribute("cx", x);
                     circle.setAttribute("cy", y);
                     circle.setAttribute("r", s / 2);
-                    circle.setAttribute("fill", "#EF4444");
+                    circle.setAttribute("fill", m.color || "#EF4444");
                     circle.setAttribute("stroke", "#fff");
                     circle.setAttribute("stroke-width", "2");
                     circle.setAttribute("opacity", "0.9");
@@ -2690,12 +3140,237 @@
         }
 
         // ===== TOAST =====
+        // ===== MARKER GROUPS =====
+        let mgModalMarkers = new Set(); // temp set for marker IDs in modal
+
+        function initMarkerGroups() {
+            document.getElementById("btn-create-mgroup").onclick = () => openMGroupModal();
+            document.getElementById("mgroup-modal-close").onclick = closeMGroupModal;
+            document.getElementById("mgroup-modal-cancel").onclick = closeMGroupModal;
+            document.getElementById("mgroup-modal").onclick = (e) => {
+                if (e.target === e.currentTarget) closeMGroupModal();
+            };
+            document.getElementById("mgroup-modal-confirm").onclick = confirmMGroupModal;
+
+            // Marker search inside modal
+            const searchInput = document.getElementById("mgroup-marker-search");
+            const resultsEl = document.getElementById("mgroup-search-results");
+            searchInput.oninput = () => {
+                const q = searchInput.value.trim().toLowerCase();
+                if (!q) { resultsEl.classList.remove("visible"); return; }
+                const matches = state.markers.filter(m =>
+                    !mgModalMarkers.has(m.id) &&
+                    (m.label.toLowerCase().includes(q) || (m.country || "").toLowerCase().includes(q) || (m.city || "").toLowerCase().includes(q))
+                ).slice(0, 8);
+                if (!matches.length) {
+                    resultsEl.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:var(--text-secondary)">검색 결과 없음</div>';
+                    resultsEl.classList.add("visible");
+                    return;
+                }
+                resultsEl.innerHTML = matches.map(m =>
+                    `<div class="gm-cr-item" data-id="${m.id}"><span>📌 ${m.label}</span><span class="gm-cr-en">${m.country ? m.country + (m.city ? " · " + m.city : "") : ""}</span></div>`
+                ).join("");
+                resultsEl.querySelectorAll(".gm-cr-item").forEach(item => {
+                    item.onclick = () => {
+                        mgModalMarkers.add(item.dataset.id);
+                        renderMGroupModalList();
+                        searchInput.value = "";
+                        resultsEl.classList.remove("visible");
+                        searchInput.focus();
+                    };
+                });
+                resultsEl.classList.add("visible");
+            };
+            document.getElementById("mgroup-modal").addEventListener("click", (e) => {
+                if (!e.target.closest(".gm-country-search-wrap")) resultsEl.classList.remove("visible");
+            });
+
+            // Add all markers
+            document.getElementById("mgroup-add-all").onclick = () => {
+                if (!state.markers.length) { showToast("⚠️ 마커가 없습니다"); return; }
+                let added = 0;
+                state.markers.forEach(m => { if (!mgModalMarkers.has(m.id)) { mgModalMarkers.add(m.id); added++; } });
+                renderMGroupModalList();
+                if (added > 0) showToast(`✅ ${added}개 마커가 추가되었습니다`);
+                else showToast("ℹ️ 이미 모두 추가된 마커입니다");
+            };
+        }
+
+        function openMGroupModal(editId) {
+            document.getElementById("mgroup-modal").classList.remove("hidden");
+            document.getElementById("mgroup-marker-search").value = "";
+            document.getElementById("mgroup-search-results").classList.remove("visible");
+
+            if (editId) {
+                const mg = state.markerGroups.find(g => g.id === editId);
+                document.getElementById("mgroup-modal-title").textContent = "마커 그룹 편집";
+                document.getElementById("mgroup-name").value = mg.name;
+                document.getElementById("mgroup-color").value = mg.color;
+                document.getElementById("mgroup-modal-confirm").textContent = "저장";
+                state._editingMGroupId = editId;
+                mgModalMarkers = new Set(mg.markerIds);
+            } else {
+                document.getElementById("mgroup-modal-title").textContent = "새 마커 그룹 만들기";
+                document.getElementById("mgroup-name").value = "";
+                document.getElementById("mgroup-color").value = PRESET_COLORS[state.markerGroups.length % PRESET_COLORS.length];
+                document.getElementById("mgroup-modal-confirm").textContent = "만들기";
+                state._editingMGroupId = null;
+                mgModalMarkers = new Set();
+            }
+            renderMGroupModalList();
+            document.getElementById("mgroup-name").focus();
+        }
+
+        function closeMGroupModal() {
+            document.getElementById("mgroup-modal").classList.add("hidden");
+            state._editingMGroupId = null;
+            mgModalMarkers.clear();
+        }
+
+        function confirmMGroupModal() {
+            const name = document.getElementById("mgroup-name").value.trim();
+            const color = document.getElementById("mgroup-color").value;
+            if (!name) { document.getElementById("mgroup-name").focus(); return; }
+
+            if (state._editingMGroupId) {
+                const mg = state.markerGroups.find(g => g.id === state._editingMGroupId);
+                mg.name = name;
+                mg.color = color;
+                mg.markerIds = [...mgModalMarkers];
+            } else {
+                state.markerGroups.push({
+                    id: "mgroup-" + Date.now(),
+                    name, color,
+                    markerIds: [...mgModalMarkers],
+                    createdAt: new Date().toISOString()
+                });
+            }
+            closeMGroupModal(); renderAll(); scheduleSave();
+        }
+
+        function deleteMGroup(id) {
+            if (!confirm("이 마커 그룹을 삭제하시겠습니까?")) return;
+            state.markerGroups = state.markerGroups.filter(g => g.id !== id);
+            renderAll(); scheduleSave();
+        }
+
+        function addMarkerToMGroup(mgroupId, markerId) {
+            const mg = state.markerGroups.find(g => g.id === mgroupId);
+            if (!mg) return;
+            if (!mg.markerIds.includes(markerId)) {
+                mg.markerIds.push(markerId);
+                renderAll(); scheduleSave();
+                showToast(`✅ 마커가 "${mg.name}" 그룹에 추가되었습니다`);
+            } else {
+                showToast("ℹ️ 이미 추가된 마커입니다");
+            }
+        }
+
+        function highlightMGroupMarkers(id) {
+            const mg = state.markerGroups.find(g => g.id === id);
+            if (!mg || !mg.markerIds.length) return;
+            // Flash the markers belonging to this group
+            markerGroup.selectAll(".marker-svg").each(function (d) {
+                if (mg.markerIds.includes(d.id)) {
+                    const el = d3.select(this);
+                    el.append("circle")
+                        .attr("class", "mg-highlight")
+                        .attr("r", 20 / state.currentZoom)
+                        .attr("fill", "none")
+                        .attr("stroke", mg.color)
+                        .attr("stroke-width", 3 / state.currentZoom)
+                        .attr("opacity", 1)
+                        .transition().duration(1500)
+                        .attr("r", 40 / state.currentZoom)
+                        .attr("opacity", 0)
+                        .remove();
+                }
+            });
+        }
+
+        function renderMGroupModalList() {
+            const container = document.getElementById("mgroup-marker-list");
+            const count = mgModalMarkers.size;
+            document.getElementById("mgroup-marker-count").textContent = count;
+            if (!count) {
+                container.innerHTML = '<div style="padding:16px;text-align:center"><span class="empty-msg">마커를 검색하여 추가하세요</span></div>';
+                return;
+            }
+            const sorted = [...mgModalMarkers].map(mid => state.markers.find(m => m.id === mid)).filter(Boolean);
+            container.innerHTML = sorted.map(m => {
+                const sub = m.country ? `${m.country}${m.city ? " · " + m.city : ""}` : "";
+                return `<div class="gm-country-item">
+                    <span class="gm-ci-name">📌 ${m.label}</span>
+                    <span class="gm-ci-en">${sub}</span>
+                    <button class="gm-ci-remove" onclick="mgModalMarkers.delete('${m.id}');renderMGroupModalList()" title="제거">&times;</button>
+                </div>`;
+            }).join("");
+        }
+
+        function removeMarkerFromMGroup(mgroupId, markerId) {
+            const mg = state.markerGroups.find(g => g.id === mgroupId);
+            if (!mg) return;
+            mg.markerIds = mg.markerIds.filter(mid => mid !== markerId);
+            renderAll(); scheduleSave();
+            showToast("✅ 마커가 그룹에서 제거되었습니다");
+        }
+
+        function toggleMGroupExpand(mgId) {
+            const el = document.getElementById("mgroup-expand-" + mgId);
+            if (el) el.classList.toggle("mgroup-collapsed");
+        }
+
+        function renderMarkerGroupList() {
+            const container = document.getElementById("mgroup-list");
+            if (!state.markerGroups.length) { container.innerHTML = '<span class="empty-msg">마커를 그룹으로 묶어 관리하세요</span>'; return; }
+            // Clean up stale marker references
+            state.markerGroups.forEach(mg => {
+                mg.markerIds = mg.markerIds.filter(mid => state.markers.some(m => m.id === mid));
+            });
+            container.innerHTML = state.markerGroups.map(mg => {
+                // Build marker items list
+                const markerItems = mg.markerIds.map(mid => {
+                    const m = state.markers.find(m => m.id === mid);
+                    if (!m) return "";
+                    const sub = m.country ? `<span style="color:var(--text-secondary);font-size:10px;margin-left:4px">${m.country}${m.city && m.city !== m.label ? " · " + m.city : ""}</span>` : "";
+                    return `<div class="mgroup-marker-item">
+                        <span style="font-size:12px">📌 ${m.label}${sub}</span>
+                        <button onclick="event.stopPropagation();removeMarkerFromMGroup('${mg.id}','${m.id}')" title="그룹에서 제거" class="mgroup-remove-btn">&times;</button>
+                    </div>`;
+                }).join("");
+
+                const expandList = mg.markerIds.length > 0
+                    ? `<div class="mgroup-expand mgroup-collapsed" id="mgroup-expand-${mg.id}">${markerItems}</div>`
+                    : `<div style="font-size:11px;color:var(--text-secondary);padding:6px 0 2px 22px;font-style:italic">비어있음</div>`;
+
+                const toggleBtn = mg.markerIds.length > 0
+                    ? `<button onclick="event.stopPropagation();toggleMGroupExpand('${mg.id}')" title="마커 목록 토글" class="mgroup-toggle-btn">▾</button>`
+                    : "";
+
+                return `
+    <div class="group-card" onclick="highlightMGroupMarkers('${mg.id}')">
+      <div class="group-header">
+        <div class="group-dot" style="background:${mg.color}"></div>
+        ${toggleBtn}
+        <span class="group-name">${mg.name}</span>
+        <span class="group-count">${mg.markerIds.length}개</span>
+        <div class="group-actions">
+          <button onclick="event.stopPropagation();openCityModal('${mg.id}')" title="도시 마커 추가">➕</button>
+          <button onclick="event.stopPropagation();openMGroupModal('${mg.id}')" title="편집">✏️</button>
+          <button onclick="event.stopPropagation();deleteMGroup('${mg.id}')" title="삭제">🗑️</button>
+        </div>
+      </div>
+      ${expandList}
+    </div>`;
+            }).join("");
+        }
+
         // ===== CITY MARKER MODAL =====
         let citySearchTimeout = null;
         let selectedCityData = null;
+        let _cityModalTargetMGroup = null; // If set, new marker auto-added to this group
 
         function initCityModal() {
-            // Populate country dropdown sorted by Korean name
             const select = document.getElementById("city-country-select");
             const sorted = Object.entries(CN).sort((a, b) => a[1].ko.localeCompare(b[1].ko, 'ko'));
             sorted.forEach(([id, info]) => {
@@ -2705,20 +3380,13 @@
                 select.appendChild(opt);
             });
 
-            // Country selection enables city search
+            // Country filter change - re-trigger search if query exists
             select.onchange = () => {
                 const cityInput = document.getElementById("city-search-input");
-                const hasCountry = !!select.value;
-                cityInput.disabled = !hasCountry;
-                if (hasCountry) {
-                    cityInput.placeholder = `${CN[select.value].ko}의 도시를 검색하세요...`;
-                    cityInput.value = "";
-                    cityInput.focus();
-                } else {
-                    cityInput.placeholder = "도시 이름을 입력하세요 (한/영)...";
+                if (cityInput.value.trim().length >= 1) {
+                    clearTimeout(citySearchTimeout);
+                    citySearchTimeout = setTimeout(searchCities, 200);
                 }
-                document.getElementById("city-results").classList.remove("has-results");
-                resetCitySelection();
             };
 
             // City search with debounce
@@ -2727,8 +3395,7 @@
                 citySearchTimeout = setTimeout(searchCities, 400);
             };
 
-            // Button handlers
-            document.getElementById("btn-city-marker").onclick = openCityModal;
+            document.getElementById("btn-city-marker").onclick = () => openCityModal();
             document.getElementById("city-modal-close").onclick = closeCityModal;
             document.getElementById("city-modal-cancel").onclick = closeCityModal;
             document.getElementById("city-modal").onclick = (e) => {
@@ -2737,7 +3404,6 @@
             document.getElementById("city-modal-confirm").onclick = confirmCityMarker;
             document.getElementById("city-manual-place").onclick = () => {
                 closeCityModal();
-                // Switch to marker mode
                 state.mode = "marker";
                 document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
                 document.querySelector('.mode-btn[data-mode="marker"]').classList.add("active");
@@ -2747,11 +3413,11 @@
             };
         }
 
-        function openCityModal() {
+        function openCityModal(targetMGroupId) {
             selectedCityData = null;
+            _cityModalTargetMGroup = targetMGroupId || null;
             document.getElementById("city-country-select").value = "";
             document.getElementById("city-search-input").value = "";
-            document.getElementById("city-search-input").disabled = true;
             document.getElementById("city-marker-label").value = "";
             document.getElementById("city-marker-label").disabled = true;
             document.getElementById("city-marker-image").value = "";
@@ -2760,21 +3426,31 @@
             document.getElementById("city-modal-confirm").disabled = true;
             resetCitySelection();
 
-            // If a country is currently selected on the map, pre-select it
+            // Update modal title based on context
+            const titleEl = document.querySelector("#city-modal .city-modal-header h3");
+            if (_cityModalTargetMGroup) {
+                const mg = state.markerGroups.find(g => g.id === _cityModalTargetMGroup);
+                titleEl.textContent = `🏙️ "${mg ? mg.name : ""}" 그룹에 도시 마커 추가`;
+            } else {
+                titleEl.textContent = "🏙️ 도시 마커 추가";
+            }
+
+            // If a country is selected on map, pre-select as filter
             if (state.selectedCountries.size === 1) {
                 const countryId = [...state.selectedCountries][0];
                 if (CN[countryId]) {
                     document.getElementById("city-country-select").value = countryId;
-                    document.getElementById("city-country-select").dispatchEvent(new Event("change"));
                 }
             }
 
             document.getElementById("city-modal").classList.remove("hidden");
+            document.getElementById("city-search-input").focus();
         }
 
         function closeCityModal() {
             document.getElementById("city-modal").classList.add("hidden");
             selectedCityData = null;
+            _cityModalTargetMGroup = null;
         }
 
         function resetCitySelection() {
@@ -2831,8 +3507,8 @@
                 resultsEl.innerHTML = filtered.map((city, i) => {
                     const pop = city.population ? formatPopulation(city.population) : "";
                     const admin = city.admin1 || "";
-                    const countryLabel = city.country_code !== alpha2 ? ` · ${city.country || city.country_code}` : "";
-                    const metaParts = [admin, pop, countryLabel].filter(Boolean);
+                    const countryLabel = city.country || city.country_code || "";
+                    const metaParts = [countryLabel, admin, pop].filter(Boolean);
                     return `<div class="city-result-item" data-idx="${i}">
                         <span class="city-result-name">📍 ${city.name}</span>
                         <span class="city-meta">${metaParts.join(" · ")}</span>
@@ -2892,20 +3568,31 @@
             if (!selectedCityData) return;
 
             const label = document.getElementById("city-marker-label").value.trim() || selectedCityData.name;
-            const countryId = document.getElementById("city-country-select").value;
-            const countryInfo = CN[countryId];
+            const targetMGroup = _cityModalTargetMGroup;
 
             const marker = {
                 id: "marker-" + Date.now(),
                 lat: selectedCityData.lat,
                 lng: selectedCityData.lng,
                 label: label,
-                country: countryInfo ? countryInfo.ko : "",
+                country: selectedCityData.country || "",
                 city: selectedCityData.name,
                 imageUrl: null,
                 size: 24,
                 createdAt: new Date().toISOString()
             };
+
+            function finalizeMarker() {
+                state.markers.push(marker);
+                // Auto-add to target marker group if opened from a group
+                if (targetMGroup) {
+                    const mg = state.markerGroups.find(g => g.id === targetMGroup);
+                    if (mg && !mg.markerIds.includes(marker.id)) {
+                        mg.markerIds.push(marker.id);
+                    }
+                }
+                renderAll(); scheduleSave();
+            }
 
             // Handle image upload if present
             const fileInput = document.getElementById("city-marker-image");
@@ -2921,15 +3608,13 @@
                         canvas.width = w; canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
                         marker.imageUrl = canvas.toDataURL("image/png");
-                        state.markers.push(marker);
-                        renderAll(); scheduleSave();
+                        finalizeMarker();
                     };
                     img.src = e.target.result;
                 };
                 reader.readAsDataURL(fileInput.files[0]);
             } else {
-                state.markers.push(marker);
-                renderAll(); scheduleSave();
+                finalizeMarker();
             }
 
             // Zoom to the marker location
@@ -2943,7 +3628,12 @@
                 );
             }
 
-            showToast(`📌 ${label} 마커가 생성되었습니다!`);
+            if (targetMGroup) {
+                const mg = state.markerGroups.find(g => g.id === targetMGroup);
+                showToast(`📌 ${label} → "${mg ? mg.name : ""}" 그룹에 추가됨!`);
+            } else {
+                showToast(`📌 ${label} 마커가 생성되었습니다!`);
+            }
             closeCityModal();
         }
 
