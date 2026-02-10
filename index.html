@@ -55,7 +55,6 @@
             font-family: 'JetBrains Mono', 'Noto Sans KR', monospace
         }
 
-        /* TOOLBAR */
         #toolbar {
             height: var(--toolbar-h);
             background: var(--bg-secondary);
@@ -198,7 +197,6 @@
             border-color: var(--accent)
         }
 
-        /* LAYOUT */
         #app {
             display: flex;
             height: calc(100vh - var(--toolbar-h))
@@ -240,7 +238,6 @@
             filter: drop-shadow(0 0 4px rgba(255, 215, 0, .5))
         }
 
-        /* SIDEBAR SECTIONS */
         .sb-section {
             padding: 14px;
             border-bottom: 1px solid var(--border)
@@ -273,7 +270,6 @@
             background: var(--accent-hover)
         }
 
-        /* Selected Countries */
         .sel-list {
             display: flex;
             flex-wrap: wrap;
@@ -309,7 +305,6 @@
             font-style: italic
         }
 
-        /* Groups */
         .group-card {
             background: var(--bg-surface);
             border-radius: 8px;
@@ -372,7 +367,6 @@
             color: var(--text-primary)
         }
 
-        /* Create Group Modal */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -467,7 +461,6 @@
             background: var(--border)
         }
 
-        /* Color Picker */
         .color-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -532,7 +525,6 @@
             outline: none
         }
 
-        /* Markers */
         .marker-card {
             background: var(--bg-surface);
             border-radius: 8px;
@@ -583,7 +575,6 @@
             font-family: 'Noto Sans KR', sans-serif
         }
 
-        /* Tooltip */
         #tooltip {
             position: fixed;
             background: var(--bg-surface);
@@ -599,7 +590,6 @@
             white-space: nowrap
         }
 
-        /* Status Bar */
         #statusbar {
             position: absolute;
             bottom: 12px;
@@ -616,7 +606,6 @@
             pointer-events: none
         }
 
-        /* Scrollbar */
         ::-webkit-scrollbar {
             width: 6px
         }
@@ -634,7 +623,6 @@
             background: var(--text-secondary)
         }
 
-        /* Hidden file input */
         .hidden {
             display: none
         }
@@ -642,7 +630,6 @@
 </head>
 
 <body>
-    <!-- TOOLBAR -->
     <div id="toolbar">
         <div class="logo">🌍 World Map Editor</div>
         <div id="search-wrap">
@@ -663,9 +650,7 @@
         <input type="file" id="file-import" class="hidden" accept=".json">
     </div>
 
-    <!-- MAIN -->
     <div id="app">
-        <!-- SIDEBAR -->
         <div id="sidebar">
             <div class="sb-section" id="sec-selected">
                 <div class="sb-title">선택된 국가 <span id="sel-count">0</span></div>
@@ -693,7 +678,6 @@
             </div>
         </div>
 
-        <!-- MAP -->
         <div id="map-container">
             <svg id="map-svg"></svg>
             <div id="tooltip"></div>
@@ -701,7 +685,6 @@
         </div>
     </div>
 
-    <!-- GROUP MODAL (hidden initially) -->
     <div class="modal-overlay hidden" id="group-modal">
         <div class="modal">
             <h3 id="modal-title">새 그룹 만들기</h3>
@@ -720,7 +703,6 @@
         </div>
     </div>
 
-    <!-- MARKER LABEL EDIT -->
     <div class="modal-overlay hidden" id="marker-modal">
         <div class="modal">
             <h3>마커 편집</h3>
@@ -740,8 +722,6 @@
     </div>
 
     <script>
-
-        // ===== COUNTRY NAME DATA (ISO 3166-1 numeric → en/ko) =====
         const CN = {
             "004": { en: "Afghanistan", ko: "아프가니스탄" }, "008": { en: "Albania", ko: "알바니아" }, "012": { en: "Algeria", ko: "알제리" },
             "024": { en: "Angola", ko: "앙골라" }, "032": { en: "Argentina", ko: "아르헨티나" }, "036": { en: "Australia", ko: "호주" },
@@ -811,10 +791,9 @@
             "#BB8FCE", "#85C1E9", "#F0B27A", "#AED6F1", "#D5DBDB", "#F5B041", "#58D68D", "#EC7063"
         ];
 
-        // ===== APP STATE =====
         const STORAGE_KEY = "world-map-editor-data";
         let state = {
-            mode: "select", // select | paint | marker
+            mode: "select",
             selectedCountries: new Set(),
             countryColors: {},
             groups: [],
@@ -828,7 +807,6 @@
         let projection, pathGen, svg, mapGroup, markerGroup, zoomBehavior;
         let saveTimeout = null;
 
-        // ===== INIT =====
         document.addEventListener("DOMContentLoaded", async () => {
             initColorGrid();
             initToolbar();
@@ -838,25 +816,21 @@
             renderAll();
         });
 
-        // ===== MAP INITIALIZATION =====
         async function initMap() {
             const container = document.getElementById("map-container");
             const w = container.clientWidth, h = container.clientHeight;
             svg = d3.select("#map-svg").attr("viewBox", `0 0 ${w} ${h}`);
 
-            // Background rect for click-to-deselect
             svg.append("rect").attr("width", w).attr("height", h).attr("fill", "var(--map-water)")
                 .on("click", () => { if (state.mode === "select") { state.selectedCountries.clear(); renderAll(); } });
 
             mapGroup = svg.append("g").attr("id", "map-paths");
             markerGroup = svg.append("g").attr("id", "map-markers");
 
-            // Zoom
             zoomBehavior = d3.zoom().scaleExtent([1, 12]).on("zoom", (e) => {
                 mapGroup.attr("transform", e.transform);
                 markerGroup.attr("transform", e.transform);
                 state.currentZoom = e.transform.k;
-                // Adjust stroke width and marker sizes
                 mapGroup.selectAll(".country-path").attr("stroke-width", 0.5 / e.transform.k);
                 mapGroup.selectAll(".country-path.selected").attr("stroke-width", 2 / e.transform.k);
                 markerGroup.selectAll(".marker-svg").each(function (d) {
@@ -868,7 +842,6 @@
             });
             svg.call(zoomBehavior);
 
-            // Load geo data
             const topoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
             const topo = await d3.json(topoUrl);
             geoData = topojson.feature(topo, topo.objects.countries);
@@ -876,7 +849,6 @@
             projection = d3.geoNaturalEarth1().fitSize([w, h], geoData);
             pathGen = d3.geoPath().projection(projection);
 
-            // Draw countries
             mapGroup.selectAll(".country-path")
                 .data(geoData.features)
                 .join("path")
@@ -891,7 +863,6 @@
                 .on("mouseout", onCountryOut)
                 .on("contextmenu", (e) => e.preventDefault());
 
-            // Map click for markers
             svg.on("click", function (e) {
                 if (state.mode !== "marker") return;
                 if (e.target.classList.contains("country-path") || e.target.closest(".marker-svg")) return;
@@ -902,7 +873,6 @@
             });
         }
 
-        // ===== COUNTRY INTERACTIONS =====
         function onCountryClick(e, d) {
             e.stopPropagation();
             const id = String(d.id);
@@ -942,7 +912,6 @@
             document.getElementById("tooltip").style.display = "none";
         }
 
-        // ===== COLOR GRID =====
         function initColorGrid() {
             const grid = document.getElementById("color-grid");
             PRESET_COLORS.forEach(c => {
@@ -980,10 +949,8 @@
             document.querySelectorAll(".color-swatch").forEach(sw => {
                 sw.classList.toggle("active", sw.style.backgroundColor === hexToRgb(c));
             });
-            // Immediately apply to selected countries
             if (state.selectedCountries.size > 0) {
                 state.selectedCountries.forEach(id => { state.countryColors[id] = c; });
-                // Also update any group whose countries are all selected
                 state.groups.forEach(g => {
                     if (g.countries.length > 0 && g.countries.every(cid => state.selectedCountries.has(cid))) {
                         g.color = c;
@@ -994,15 +961,12 @@
             }
         }
 
-
         function hexToRgb(hex) {
             const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
             return `rgb(${r}, ${g}, ${b})`;
         }
 
-        // ===== TOOLBAR =====
         function initToolbar() {
-            // Mode buttons
             document.querySelectorAll(".mode-btn").forEach(btn => {
                 btn.onclick = () => {
                     state.mode = btn.dataset.mode;
@@ -1011,7 +975,6 @@
                     svg?.style("cursor", state.mode === "marker" ? "crosshair" : "grab");
                 };
             });
-            // Save/Load/Export
             document.getElementById("btn-save").onclick = () => { saveToLocal(); showToast("💾 저장 완료!"); };
             document.getElementById("btn-load").onclick = () => document.getElementById("file-import").click();
             document.getElementById("file-import").onchange = (e) => {
@@ -1025,7 +988,6 @@
             document.getElementById("btn-png").onclick = exportPng;
         }
 
-        // ===== SEARCH =====
         const searchInput = document.getElementById("search-input");
         const searchResults = document.getElementById("search-results");
         searchInput.oninput = () => {
@@ -1070,7 +1032,6 @@
             );
         }
 
-        // ===== SIDEBAR =====
         function initSidebar() {
             document.getElementById("btn-create-group").onclick = () => openGroupModal();
             document.getElementById("modal-cancel").onclick = closeGroupModal;
@@ -1081,7 +1042,6 @@
             document.getElementById("marker-modal").onclick = (e) => { if (e.target === e.currentTarget) closeMarkerModal(); };
         }
 
-        // ===== GROUP CRUD =====
         function openGroupModal(editId) {
             const modal = document.getElementById("group-modal");
             modal.classList.remove("hidden");
@@ -1142,7 +1102,6 @@
             renderAll();
         }
 
-        // ===== MARKERS =====
         function addMarker(lat, lng) {
             const marker = {
                 id: "marker-" + Date.now(),
@@ -1180,7 +1139,6 @@
             if (fileInput.files[0]) {
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    // Resize to max 64x64
                     const img = new Image();
                     img.onload = () => {
                         const canvas = document.createElement("canvas");
@@ -1204,7 +1162,6 @@
             renderAll(); scheduleSave();
         }
 
-        // ===== RENDER =====
         function renderAll() {
             renderMap();
             renderSelectedList();
@@ -1304,7 +1261,6 @@
                     .attr("font-size", 11 / state.currentZoom)
                     .text(m.label);
 
-                // Drag
                 const drag = d3.drag()
                     .on("drag", function (e) {
                         const [lng2, lat2] = projection.invert([e.x, e.y]);
@@ -1314,9 +1270,7 @@
                     .on("end", () => scheduleSave());
                 g.call(drag);
 
-                // Double click to edit
                 g.on("dblclick", (e) => { e.stopPropagation(); openMarkerModal(m.id); });
-                // Right click to delete
                 g.on("contextmenu", (e) => { e.preventDefault(); e.stopPropagation(); deleteMarker(m.id); });
             });
         }
@@ -1375,41 +1329,105 @@
             showToast("📋 JSON 내보내기 완료!");
         }
 
-        // ===== PNG EXPORT =====
+        // ===== PNG EXPORT (FIXED: full map at 16:9) =====
         async function exportPng() {
             showToast("📸 PNG 생성 중...");
-            const svgEl = document.getElementById("map-svg");
-            const clone = svgEl.cloneNode(true);
-            // Inline all computed styles
-            clone.querySelectorAll(".country-path").forEach(p => {
-                const orig = svgEl.querySelector(`[data-id="${p.getAttribute("data-id")}"]`);
-                if (orig) {
-                    const cs = getComputedStyle(orig);
-                    p.style.fill = cs.fill;
-                    p.style.stroke = cs.stroke;
-                    p.style.strokeWidth = cs.strokeWidth;
+
+            // 16:9 output at 4K resolution
+            const exportW = 3840;
+            const exportH = 2160;
+
+            // Create a fresh projection fitted to the full export canvas (ignores current zoom/pan)
+            const exportProjection = d3.geoNaturalEarth1().fitSize([exportW, exportH], geoData);
+            const exportPath = d3.geoPath().projection(exportProjection);
+
+            // Build a standalone SVG from scratch with all countries re-projected
+            const ns = "http://www.w3.org/2000/svg";
+            const newSvg = document.createElementNS(ns, "svg");
+            newSvg.setAttribute("xmlns", ns);
+            newSvg.setAttribute("width", exportW);
+            newSvg.setAttribute("height", exportH);
+            newSvg.setAttribute("viewBox", `0 0 ${exportW} ${exportH}`);
+
+            // Ocean background
+            const bgRect = document.createElementNS(ns, "rect");
+            bgRect.setAttribute("width", exportW);
+            bgRect.setAttribute("height", exportH);
+            bgRect.setAttribute("fill", "#0C1222");
+            newSvg.appendChild(bgRect);
+
+            // Draw every country with current colors
+            geoData.features.forEach(feat => {
+                const id = String(feat.id);
+                const p = document.createElementNS(ns, "path");
+                p.setAttribute("d", exportPath(feat));
+                p.setAttribute("fill", state.countryColors[id] || "#64748B");
+                p.setAttribute("stroke", "#1E293B");
+                p.setAttribute("stroke-width", "0.5");
+                newSvg.appendChild(p);
+            });
+
+            // Draw markers
+            state.markers.forEach(m => {
+                const [x, y] = exportProjection([m.lng, m.lat]);
+                if (!isFinite(x) || !isFinite(y)) return;
+                const s = m.size || 24;
+
+                if (m.imageUrl) {
+                    const img = document.createElementNS(ns, "image");
+                    img.setAttribute("href", m.imageUrl);
+                    img.setAttribute("x", x - s / 2);
+                    img.setAttribute("y", y - s / 2);
+                    img.setAttribute("width", s);
+                    img.setAttribute("height", s);
+                    newSvg.appendChild(img);
+                } else {
+                    const circle = document.createElementNS(ns, "circle");
+                    circle.setAttribute("cx", x);
+                    circle.setAttribute("cy", y);
+                    circle.setAttribute("r", s / 2);
+                    circle.setAttribute("fill", "#EF4444");
+                    circle.setAttribute("stroke", "#fff");
+                    circle.setAttribute("stroke-width", "2");
+                    circle.setAttribute("opacity", "0.9");
+                    newSvg.appendChild(circle);
+                }
+
+                if (m.label) {
+                    const text = document.createElementNS(ns, "text");
+                    text.setAttribute("x", x);
+                    text.setAttribute("y", y - s / 2 - 6);
+                    text.setAttribute("text-anchor", "middle");
+                    text.setAttribute("fill", "#F1F5F9");
+                    text.setAttribute("font-size", "14");
+                    text.setAttribute("font-family", "Noto Sans KR, sans-serif");
+                    text.textContent = m.label;
+                    newSvg.appendChild(text);
                 }
             });
-            const svgData = new XMLSerializer().serializeToString(clone);
+
+            // Serialize SVG → Image → Canvas → PNG download
+            const svgData = new XMLSerializer().serializeToString(newSvg);
             const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
             const url = URL.createObjectURL(svgBlob);
+
             const img = new Image();
             img.onload = () => {
                 const canvas = document.createElement("canvas");
-                canvas.width = svgEl.clientWidth * 2;
-                canvas.height = svgEl.clientHeight * 2;
+                canvas.width = exportW;
+                canvas.height = exportH;
                 const ctx = canvas.getContext("2d");
-                ctx.scale(2, 2);
-                ctx.drawImage(img, 0, 0);
+                ctx.drawImage(img, 0, 0, exportW, exportH);
                 canvas.toBlob((blob) => {
                     const link = document.createElement("a");
                     link.download = `world-map-${Date.now()}.png`;
                     link.href = URL.createObjectURL(blob);
                     link.click();
                     URL.revokeObjectURL(url);
-                    showToast("📸 PNG 내보내기 완료!");
+                    showToast("📸 PNG 내보내기 완료! (3840×2160)");
                 }, "image/png");
             };
+            img.onerror = () => { showToast("❌ PNG 생성 실패"); URL.revokeObjectURL(url); };
             img.src = url;
         }
 
@@ -1426,8 +1444,6 @@
             t.style.opacity = "1";
             setTimeout(() => { t.style.opacity = "0"; }, 2000);
         }
-
     </script>
 </body>
-
 </html>
